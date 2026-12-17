@@ -391,7 +391,7 @@ dialog#pal::backdrop{background:rgba(6,14,18,.55);backdrop-filter:blur(4px)}
   <section id="playground">
     <div class="eyebrow reveal"><span data-i="terminal"></span>API playground</div>
     <h2 class="reveal">Query my profile like an API</h2>
-    <p class="sub reveal">I'm a back-end engineer, so here is my profile as a small, real JSON API served from this site. Pick an endpoint and send the request, or open the URL in a new tab.</p>
+    <p class="sub reveal">I'm a back-end engineer, so here is my profile as a small, real JSON API running on a Cloudflare Worker. Pick an endpoint and send the request, or open the URL in a new tab, Postman or curl.</p>
     <div class="pg reveal">
       <div class="eps" id="eps" role="group" aria-label="Endpoints"></div>
       <div>
@@ -608,19 +608,25 @@ const api={
     const list=skills.filter(s=>slug(s[0])===g);return {group:list[0][0],count:list.length,skills:list.map(s=>s[1])}},
   contact:()=>({message:"Thanks for stopping by. Let's talk.",email:EMAIL,linkedin:LINKEDIN,resume:SITE+"/madhuresh_u_resume.pdf",website:SITE})
 };
-/* real request to the static JSON file, falling back to the built-in copy (e.g. when opened from disk) */
-async function call(path,fallback){
-  const t0=performance.now();
-  try{const r=await fetch(path.replace(/^\//,""),{cache:"no-cache"});if(!r.ok)throw 0;
-    return {body:await r.json(),code:`${r.status} ${r.statusText||"OK"}`,ms:Math.round(performance.now()-t0),live:true}}
-  catch(e){return {body:fallback(),code:"200 OK",ms:Math.round(performance.now()-t0),live:false}}
+/* real request: the Cloudflare Worker (clean URLs) first, then this site's static JSON, then the built-in copy */
+const API="https://madhuresh-api.madhuresh.workers.dev";
+const host=API.replace(/^https:\/\//,"");
+async function get(url,ms){
+  const ac=new AbortController(),t=setTimeout(()=>ac.abort(),ms);
+  try{const r=await fetch(url,{signal:ac.signal});if(!r.ok)throw 0;return {r,body:await r.json()}}finally{clearTimeout(t)}
 }
-const host=/^https?:$/.test(location.protocol)?location.host:"madhuresh335.github.io";
+async function call(clean,file,fallback){
+  const t0=performance.now(),done=(x,src)=>({body:x.body,code:`${x.r.status} ${x.r.statusText||"OK"}`,ms:Math.round(performance.now()-t0),src});
+  try{return done(await get(API+clean,4000),"worker")}catch(e){}
+  try{return done(await get(file.replace(/^\//,""),4000),"static")}catch(e){}
+  return {body:fallback(),code:"200 OK",ms:0,src:"offline"};
+}
+const srcNote=res=>res.src==="worker"?` · ${res.ms}ms`:res.src==="static"?` · ${res.ms}ms · served from static file`:" · offline copy";
 
 /* ---------- hero terminal ---------- */
 let heroRun=0;
 async function runHero(){
-  const id=++heroRun,out=$("hero-out"),cmd=`curl -s ${host}/api/me.json`,req=call("/api/me.json",api.me);
+  const id=++heroRun,out=$("hero-out"),cmd=`curl -s ${host}/api/me`,req=call("/api/me","/api/me.json",api.me);
   const sleep=ms=>new Promise(r=>setTimeout(r,ms));
   out.innerHTML=`<span class="pr">➜</span> <span class="p">~</span> <span class="cm" id="hc"></span><span class="cur"></span>`;
   const hc=out.querySelector("#hc");
@@ -628,7 +634,7 @@ async function runHero(){
   if(id!==heroRun)return;
   out.querySelector(".cur").remove();
   const res=await req;if(id!==heroRun)return;const nl=JSON.stringify(res.body,null,2).split("\n").length;
-  out.insertAdjacentHTML("beforeend",lines(hl(res.body))+`<span class="ln status" style="--d:${nl}"><em>${res.code}</em> application/json${res.live?` · ${res.ms}ms`:" · offline copy"}</span><span class="ln" style="--d:${nl+1}"><span class="pr">➜</span> <span class="p">~</span> <span class="cur"></span></span>`);
+  out.insertAdjacentHTML("beforeend",lines(hl(res.body))+`<span class="ln status" style="--d:${nl}"><em>${res.code}</em> application/json${srcNote(res)}</span><span class="ln" style="--d:${nl+1}"><span class="pr">➜</span> <span class="p">~</span> <span class="cur"></span></span>`);
 }
 $("replay").onclick=runHero;
 runHero();
@@ -692,18 +698,19 @@ $("soft").innerHTML=softSkills.map(c=>`<span>${c}</span>`).join("");
 
 /* ---------- API playground ---------- */
 const eps=[
-  {m:"GET",p:"/api/me.json",d:"Who I am, in one object",f:()=>api.me()},
-  {m:"GET",p:"/api/experience.json",d:"Roles and dates",f:()=>api.experience()},
-  {m:"GET",p:"/api/impact.json",d:"Measured results",f:()=>api.impact()},
-  {m:"GET",p:"/api/skills.json",d:"All skills, or pick a group",q:true,f:g=>api.skills(g)},
-  {m:"GET",p:"/api/contact.json",d:"How to reach me",f:()=>api.contact(),cta:true}
+  {m:"GET",p:"/api/me",d:"Who I am, in one object",f:()=>api.me()},
+  {m:"GET",p:"/api/experience",d:"Roles and dates",f:()=>api.experience()},
+  {m:"GET",p:"/api/impact",d:"Measured results",f:()=>api.impact()},
+  {m:"GET",p:"/api/skills",d:"All skills, or filter with ?group=",q:true,f:g=>api.skills(g)},
+  {m:"GET",p:"/api/contact",d:"How to reach me",f:()=>api.contact(),cta:true}
 ];
 let ep=0;
 $("grp").innerHTML=["all",...groups.slice(1).map(slug)].map(g=>`<option value="${g}">${g}</option>`).join("");
 $("eps").innerHTML=eps.map((e,i)=>`<button type="button" class="ep" data-n="${i}" aria-pressed="${i===0}"><span class="m ${e.m.toLowerCase()}">${e.m}</span><span>${e.p}<small>${e.d}</small></span></button>`).join("");
-const epPath=()=>{const e=eps[ep],g=$("grp").value;return e.q&&g!=="all"?`/api/skills/${g}.json`:e.p};
+const epPath=()=>{const e=eps[ep],g=$("grp").value;return e.q&&g!=="all"?`${e.p}?group=${g}`:e.p};
+const epFile=()=>{const e=eps[ep],g=$("grp").value;return e.q&&g!=="all"?`/api/skills/${g}.json`:e.p+".json"};
 const drawUrl=()=>{const e=eps[ep],p=epPath();
-  $("url").innerHTML=`<span class="m ${e.m.toLowerCase()}">${e.m}</span><a href="${p.slice(1)}" target="_blank" rel="noopener" style="color:inherit" title="Open the raw JSON in a new tab">${host}${p}</a>`;$("grp").hidden=!e.q};
+  $("url").innerHTML=`<span class="m ${e.m.toLowerCase()}">${e.m}</span><a href="${API}${p}" target="_blank" rel="noopener" style="color:inherit" title="Open the raw JSON in a new tab">${host}${p}</a>`;$("grp").hidden=!e.q};
 $("eps").querySelectorAll(".ep").forEach(b=>b.onclick=()=>{ep=+b.dataset.n;$("eps").querySelectorAll(".ep").forEach(x=>x.setAttribute("aria-pressed",x===b));drawUrl();send()});
 $("grp").onchange=()=>{drawUrl();send()};
 let reqId=0;
@@ -712,9 +719,9 @@ function send(){
   $("pg-cta").classList.remove("show");
   const path=epPath(),g=$("grp").value;
   out.innerHTML=`<span class="spin"></span><span class="p">${e.m} ${esc(path)} …</span>`;
-  call(path,()=>e.f(g)).then(res=>{if(id!==reqId)return;
+  call(path,epFile(),()=>e.f(g)).then(res=>{if(id!==reqId)return;
     const n=JSON.stringify(res.body,null,2).split("\n").length;
-    out.innerHTML=`<span class="status"><em>${esc(res.code)}</em> application/json${res.live?` · ${res.ms}ms`:" · offline copy"}</span>`+lines(hl(res.body));
+    out.innerHTML=`<span class="status"><em>${esc(res.code)}</em> application/json${srcNote(res)}</span>`+lines(hl(res.body));
     if(e.cta)setTimeout(()=>$("pg-cta").classList.add("show"),reduce?0:n*35);
   });
 }

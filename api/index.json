@@ -1,17 +1,42 @@
 {
   "name": "Madhuresh U profile API",
+  "base_url": "https://madhuresh-api.madhuresh.workers.dev",
   "docs": "https://madhuresh335.github.io/#playground",
   "endpoints": [
-    "/api/me.json",
-    "/api/experience.json",
-    "/api/impact.json",
-    "/api/skills.json",
-    "/api/contact.json",
-    "/api/skills/languages.json",
-    "/api/skills/back-end.json",
-    "/api/skills/data.json",
-    "/api/skills/devops.json",
-    "/api/skills/leadership.json",
-    "/api/skills/ai-tools.json"
+    {
+      "method": "GET",
+      "path": "/api/me",
+      "description": "Profile summary"
+    },
+    {
+      "method": "GET",
+      "path": "/api/experience",
+      "description": "Roles and dates"
+    },
+    {
+      "method": "GET",
+      "path": "/api/impact",
+      "description": "Measured results"
+    },
+    {
+      "method": "GET",
+      "path": "/api/skills",
+      "description": "All skills, grouped",
+      "query": {
+        "group": [
+          "languages",
+          "back-end",
+          "data",
+          "devops",
+          "leadership",
+          "ai-tools"
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/contact",
+      "description": "How to reach me"
+    }
   ]
 }

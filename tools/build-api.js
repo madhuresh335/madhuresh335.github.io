@@ -7,13 +7,22 @@ const {api,groups,slug,SITE}=new Function("matchMedia",code)(()=>({matches:false
 const out={"me":api.me(),"experience":api.experience(),"impact":api.impact(),"skills":api.skills("all"),"contact":api.contact()};
 groups.forEach(g=>out["skills/"+slug(g)]=api.skills(slug(g)));
 const dir=path.join(root,"api");fs.rmSync(dir,{recursive:true,force:true});fs.mkdirSync(path.join(dir,"skills"),{recursive:true});
-const list=[];
+// Public API = the Cloudflare Worker, which serves these files under clean URLs (/api/me, /api/skills?group=data).
+const API=(html.match(/const API="([^"]+)"/)||[])[1];if(!API)throw new Error("const API not found in index.html");
+const clean=k=>k.startsWith("skills/")?"/api/skills?group="+k.slice(7):"/api/"+k;
+const redirect=(title,to)=>`<!DOCTYPE html><meta charset="utf-8"><title>${title}</title><meta http-equiv="refresh" content="0;url=${to}"><link rel="canonical" href="${to}"><a href="${to}">${to}</a>\n`;
 for(const [k,v] of Object.entries(out)){
   fs.writeFileSync(path.join(dir,k+".json"),JSON.stringify(v,null,2)+"\n");
-  // /api/me (no extension) -> GitHub Pages looks for me.html, so redirect it to the JSON
-  fs.writeFileSync(path.join(dir,k+".html"),`<!DOCTYPE html><meta charset="utf-8"><title>/api/${k}</title><meta http-equiv="refresh" content="0;url=${path.posix.basename(k)}.json"><link rel="canonical" href="${SITE}/api/${k}.json"><a href="${path.posix.basename(k)}.json">/api/${k}.json</a>\n`);
-  list.push("/api/"+k+".json");
+  // github.io/api/me in a browser -> forward to the clean Worker URL
+  fs.writeFileSync(path.join(dir,k+".html"),redirect(clean(k),API+clean(k)));
 }
-fs.writeFileSync(path.join(dir,"index.json"),JSON.stringify({name:"Madhuresh U profile API",docs:SITE+"/#playground",endpoints:list},null,2)+"\n");
-fs.writeFileSync(path.join(dir,"index.html"),`<!DOCTYPE html><meta charset="utf-8"><title>/api</title><meta http-equiv="refresh" content="0;url=index.json"><a href="index.json">/api/index.json</a>\n`);
-console.log(list.join("\n"));
+const index={name:"Madhuresh U profile API",base_url:API,docs:SITE+"/#playground",
+  endpoints:[
+    {method:"GET",path:"/api/me",description:"Profile summary"},
+    {method:"GET",path:"/api/experience",description:"Roles and dates"},
+    {method:"GET",path:"/api/impact",description:"Measured results"},
+    {method:"GET",path:"/api/skills",description:"All skills, grouped",query:{group:groups.map(slug)}},
+    {method:"GET",path:"/api/contact",description:"How to reach me"}]};
+fs.writeFileSync(path.join(dir,"index.json"),JSON.stringify(index,null,2)+"\n");
+fs.writeFileSync(path.join(dir,"index.html"),redirect("/api",API+"/api"));
+console.log(JSON.stringify(index,null,2));
