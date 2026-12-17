@@ -26,12 +26,17 @@
         "group": [
           "languages",
           "back-end",
+          "front-end-cms",
           "data",
           "devops",
-          "leadership",
-          "ai-tools"
+          "leadership"
         ]
       }
+    },
+    {
+      "method": "GET",
+      "path": "/api/projects",
+      "description": "Products I've worked on"
     },
     {
       "method": "GET",

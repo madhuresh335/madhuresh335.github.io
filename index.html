@@ -155,6 +155,7 @@ h2{font:800 clamp(30px,4.4vw,46px)/1.05 var(--head);letter-spacing:-.025em;margi
 .delta{position:absolute;top:-12px;right:12px;background:var(--signal-bg);color:#13232D;font:700 13px var(--head);padding:2px 10px;border-radius:999px;animation:pop .5s .5s both cubic-bezier(.2,1.6,.4,1)}
 @keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
 .detail .swap{animation:fadein .4s ease both}
+.detail .swap+.swap{margin-top:36px;padding-top:30px;border-top:1px solid var(--line)}
 @keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
 /* experience */
@@ -205,15 +206,12 @@ h2{font:800 clamp(30px,4.4vw,46px)/1.05 var(--head);letter-spacing:-.025em;margi
 .skill .ico{color:var(--accent)}
 .skill:hover{border-color:var(--accent);transform:translateY(-2px)}
 .skill.dim{opacity:.2;filter:grayscale(1);transform:scale(.96)}
-.grid2{display:grid;grid-template-columns:1.4fr 1fr;gap:24px;margin-top:40px}
+.comp-panel{margin-top:40px}
 .panel{border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:var(--shadow)}
 .panel h3{display:flex;align-items:center;gap:10px;font:700 20px/1.2 var(--head);margin:0 0 16px}
 .panel h3 .ico{color:var(--accent)}
 .comp{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .comp span{font-size:15px;padding:10px 12px;border-radius:10px;background:var(--surface-2);line-height:1.3}
-.soft{display:flex;flex-wrap:wrap;gap:8px}
-.soft span{display:inline-flex;align-items:center;gap:7px;font-size:15px;padding:8px 14px;border-radius:999px;border:1px solid var(--line)}
-.soft span:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--signal-bg)}
 
 /* playground */
 .pg{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:20px;align-items:start}
@@ -238,6 +236,21 @@ h2{font:800 clamp(30px,4.4vw,46px)/1.05 var(--head);letter-spacing:-.025em;margi
 
 /* education + project */
 .two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+/* projects */
+.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.proj{display:flex;flex-direction:column}
+.proj h3{margin-bottom:8px}
+.pmeta{display:flex;flex-wrap:wrap;gap:6px 14px;margin-bottom:12px;font:500 13px var(--mono);color:var(--muted)}
+.pmeta .dom{color:var(--accent)}
+.pwhat{margin:0 0 10px;color:var(--muted)}
+.pscale{margin:0 0 12px;font-size:15px;font-weight:600}
+.pwork{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.pwork li{position:relative;padding-left:20px}
+.pwork li:before{content:"";position:absolute;left:3px;top:.68em;width:7px;height:7px;border-radius:2px;background:var(--accent);transform:rotate(45deg)}
+.plink{margin-top:auto;padding-top:16px;font:500 14px var(--mono)}
+.plink a{color:var(--accent);display:inline-flex;gap:6px;align-items:center;text-decoration:none}
+.plink a:hover{text-decoration:underline}
+.plink span{color:var(--muted)}
 .edu{display:grid;gap:14px}
 .edu div{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:baseline}
 .edu b{font:800 22px var(--head);color:var(--accent)}
@@ -282,7 +295,7 @@ dialog#pal::backdrop{background:rgba(6,14,18,.55);backdrop-filter:blur(4px)}
 @media (max-width:920px){
   .hero{grid-template-columns:1fr;gap:36px;padding-top:40px}
   .stats{grid-template-columns:repeat(2,1fr)}
-  .impact,.pg,.two,.grid2{grid-template-columns:1fr}
+  .impact,.pg,.two,.projects{grid-template-columns:1fr}
   nav.main,.desk-only{display:none}
   .mobile-only{display:inline-flex}
 }
@@ -321,7 +334,7 @@ dialog#pal::backdrop{background:rgba(6,14,18,.55);backdrop-filter:blur(4px)}
   <div class="wrap bar">
     <a class="logo" href="#main" aria-label="Madhuresh U, back to top"><i>MU</i><span class="desk-only">Madhuresh U</span></a>
     <nav class="main" aria-label="Sections">
-      <a href="#impact">Impact</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#playground">API</a><a href="#contact">Contact</a>
+      <a href="#impact">Impact</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#playground">API</a><a href="#contact">Contact</a>
     </nav>
     <div class="tools">
       <button class="ibtn desk-only" id="open-pal" type="button" aria-label="Open command menu"><span data-i="search"></span>Search<kbd id="kbd">Ctrl K</kbd></button>
@@ -337,11 +350,11 @@ dialog#pal::backdrop{background:rgba(6,14,18,.55);backdrop-filter:blur(4px)}
       <div class="avail"><span class="dot" aria-hidden="true"></span>Open to back-end &amp; engineering leadership roles</div>
       <h1 id="name">Madhuresh&nbsp;U</h1>
       <p class="role">I build <span class="rot" id="rot">reliable back-end systems</span></p>
-      <p class="lead">Development Team Lead at <b>Melento</b>, leading <b>8+ engineers</b> on a FinTech digital stamping platform. <b><span class="yrs">8</span> years</b> of Node.js and MongoDB: I make services faster, cheaper to run, and teams more predictable. Based in <b>Bengaluru</b>, open to remote.</p>
+      <p class="lead">Development Team Lead at <b>Melento</b>, leading <b>8+ engineers</b> on a FinTech digital stamping platform. <b><span class="yrs">8</span> years</b> of Node.js and MongoDB: I make services faster, cheaper to run, and teams more predictable. Based in <b>Bengaluru</b>, open to remote, and <b>can join within 15 days</b>.</p>
       <div class="btns">
         <a class="btn primary" href="mailto:madhuresh335@gmail.com?subject=Opportunity%20for%20Madhuresh"><span data-i="mail"></span>Email me</a>
         <a class="btn" href="https://www.linkedin.com/in/madhuresh-u/" target="_blank" rel="noopener"><span data-i="linkedin"></span>LinkedIn</a>
-        <a class="btn" href="madhuresh_u_resume.pdf" download><span data-i="download"></span>Resume (PDF)</a>
+        <a class="btn" href="madhuresh_u_resume.pdf" target="_blank" rel="noopener"><span data-i="external"></span>Resume (PDF)</a>
       </div>
       <p class="hint desk-only">Tip: press <kbd id="kbd2">Ctrl K</kbd> to jump anywhere, or try the <a href="#playground">live API</a> below.</p>
     </div>
@@ -363,17 +376,45 @@ dialog#pal::backdrop{background:rgba(6,14,18,.55);backdrop-filter:blur(4px)}
     <h2 class="reveal">Results I can point to</h2>
     <p class="sub reveal">Pick a result to see the before and after. Use the arrow keys to move between them.</p>
     <div class="impact reveal">
-      <div class="mlist" role="tablist" aria-label="Results" aria-orientation="vertical" id="mlist"></div>
-      <div class="detail spot" id="detail" role="tabpanel" aria-live="polite"></div>
+      <div class="mlist" role="tablist" aria-label="Results" aria-orientation="vertical" id="mlist"><!--pre:mlist--><button type="button" role="tab" id="tab0" aria-controls="detail" aria-selected="true" tabindex="0"><span class="mi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><b>50%</b><span class="l">Faster MongoDB queries</span></button><button type="button" role="tab" id="tab1" aria-controls="detail" aria-selected="false" tabindex="-1"><span class="mi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3 5 14h6l-1 7 8-11h-6l1-7Z"/></svg></span><b>30%</b><span class="l">Faster APIs</span></button><button type="button" role="tab" id="tab2" aria-controls="detail" aria-selected="false" tabindex="-1"><span class="mi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 7.8 8 9 4.6-1.2 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><b>40%</b><span class="l">Fewer incidents</span></button><button type="button" role="tab" id="tab3" aria-controls="detail" aria-selected="false" tabindex="-1"><span class="mi"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4m-7 8 2 2 4-4"/></svg></span><b>25%</b><span class="l">More delivered per sprint</span></button><!--/pre:mlist--></div>
+      <div class="detail spot" id="detail" role="tabpanel" aria-live="polite"><!--pre:detail--><div class="swap"><h3>Cut MongoDB query time and lowered cost</h3><p>Optimised MongoDB operations, which cut query execution time by 50% and let the cluster drop from the M300 tier to M80, lowering infrastructure cost.</p><div class="how"><span>MongoDB operations</span><span>Data models & indexing</span><span>Cluster right-sizing</span></div><div class="vsrow"><div class="vk">MongoDB cluster tier</div><div class="vs"><div class="side before"><small>Before</small><strong>M300</strong><div class="track"><div class="fill" data-w="100" style="width:100%"></div></div></div><div class="vsb" aria-hidden="true">vs</div><div class="side after"><span class="delta">Smaller tier</span><small>After</small><strong>M80</strong><div class="track"><div class="fill" data-w="27" style="width:27%"></div></div></div></div></div></div><div class="swap"><h3>API responses down to 1–1.5 s</h3><p>Cut API response time by 30%, from roughly 1.4–2.1 s to 1–1.5 s, through API optimisation, caching, database tuning and refactoring.</p><div class="how"><span>API optimisation</span><span>Caching</span><span>Database tuning</span><span>Refactoring</span></div><div class="vsrow"><div class="vk">API response time</div><div class="vs"><div class="side before"><small>Before</small><strong>~1.4–2.1 s</strong><div class="track"><div class="fill" data-w="100" style="width:100%"></div></div></div><div class="vsb" aria-hidden="true">vs</div><div class="side after"><span class="delta">−30%</span><small>After</small><strong>1–1.5 s</strong><div class="track"><div class="fill" data-w="70" style="width:70%"></div></div></div></div></div></div><div class="swap"><h3>Production tickets down to 200</h3><p>Reduced production incidents by 40%, from about 330 tickets to 200, by adding monitoring and alerting and fixing root causes instead of symptoms.</p><div class="how"><span>Proactive monitoring</span><span>Root-cause analysis</span><span>Preventive fixes</span></div><div class="vsrow"><div class="vk">Production incident tickets</div><div class="vs"><div class="side before"><small>Before</small><strong>~330</strong><div class="track"><div class="fill" data-w="100" style="width:100%"></div></div></div><div class="vsb" aria-hidden="true">vs</div><div class="side after"><span class="delta">−40%</span><small>After</small><strong>200</strong><div class="track"><div class="fill" data-w="60" style="width:60%"></div></div></div></div></div></div><div class="swap"><h3>16–19 tasks delivered per sprint</h3><p>Raised average delivery from 13–15 to 16–19 tasks per sprint (+25%) through structured estimation and planning, so stakeholders could plan around what the team committed to.</p><div class="how"><span>Structured estimation</span><span>Sprint planning</span><span>Prioritisation</span><span>Delivery tracking</span></div><div class="vsrow"><div class="vk">Tasks delivered per sprint (average)</div><div class="vs"><div class="side before"><small>Before</small><strong>13–15</strong><div class="track"><div class="fill" data-w="80" style="width:80%"></div></div></div><div class="vsb" aria-hidden="true">vs</div><div class="side after"><span class="delta">+25%</span><small>After</small><strong>16–19</strong><div class="track"><div class="fill" data-w="100" style="width:100%"></div></div></div></div></div></div><!--/pre:detail--></div>
     </div>
   </section>
 
   <section id="experience">
     <div class="eyebrow reveal"><span data-i="briefcase"></span>Experience</div>
-    <h2 class="reveal"><span class="yrs">8</span> years, three teams, one direction</h2>
-    <p class="sub reveal">From software engineer to team lead. Select a role to expand it.</p>
+    <h2 class="reveal"><span class="yrs">8</span> years, one company, software engineer to team lead</h2>
+    <p class="sub reveal">All at SignDesk, now Melento, since 2018, including a spin-off project at Enclever. Select a role to expand it.</p>
     <div class="tl-actions reveal"><button class="link-btn" type="button" id="expand-all">Expand all</button></div>
-    <div class="tl" id="jobs"><div class="tl-fill" id="tl-fill"></div></div>
+    <div class="tl" id="jobs"><div class="tl-fill" id="tl-fill"></div><!--pre:jobs--><div class="job reveal current open"><div class="card spot">
+    <button class="hd" type="button" aria-expanded="true" aria-controls="jb0">
+      <div class="t">Development Team Lead <em>@ Melento (formerly SignDesk)</em></div>
+      <div class="w">Apr 2024 – Present · Bengaluru</div>
+      <div class="dur"><span class="pill now">● Current · 2 yrs 8 mos</span><span class="chev"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></div>
+    </button>
+    <div class="body" id="jb0"><div><div class="inner"><div class="growth"><div class="g"><b>Subject Matter Expert</b>2024 – 2025</div><span class="arr"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-5-5m5 5-5 5"/></svg></span><div class="g on"><b>Development Team Lead</b>2025 – present</div></div><ul><li>Lead 8+ engineers building a Digital Stamping platform in FinTech, owning sprint planning, estimation, releases and delivery; raised average sprint delivery from 13–15 to 16–19 tasks (+25%).</li><li>Cut MongoDB query time by 50% by reworking data models, indexes and caching, which let the cluster drop from M300 to M80 and lowered infrastructure cost.</li><li>Brought API response times down 30%, to 1–1.5 s, through API optimisation, caching and refactoring.</li><li>Reduced production incidents by 40%, to 200 tickets, by setting up logging, monitoring and alerting and fixing root causes rather than symptoms.</li><li>Drive technical design, architecture, code reviews and production deployments, and set the API security practices: authentication, authorisation and input validation.</li><li>Technical lead for enterprise implementations from planning to stabilisation, working with product and business stakeholders; mentor engineers and set coding standards.</li></ul><div class="tags"><span>Node.js</span><span>Express.js</span><span>MongoDB</span><span>Redis</span><span>GitHub Actions</span><span>Team of 8+</span></div></div></div></div>
+  </div></div><div class="job reveal open"><div class="card spot">
+    <button class="hd" type="button" aria-expanded="true" aria-controls="jb1">
+      <div class="t">Development Team Lead <em>@ Enclever (SignDesk spin-off)</em></div>
+      <div class="w">Jan 2023 – Apr 2024 · Bengaluru</div>
+      <div class="dur"><span class="pill">1 yr 3 mos</span><span class="chev"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></div>
+    </button>
+    <div class="body" id="jb1"><div><div class="inner"><ul><li>Led the team on a SignDesk project that was spun out as Enclever, through to completion, then returned to SignDesk.</li><li>Built lead capture, management and distribution for HomeWarrantyReviews.com and Consumera: lead forms, a MEAN-stack lead back end and a dashboard that distributes leads to buyers.</li><li>Led a team delivering back-end services and web applications on time and to a high standard.</li><li>Managed sprint planning, prioritisation, delivery tracking and code reviews.</li><li>Mentored developers through design discussions, troubleshooting and continuous feedback.</li><li>Gathered requirements with stakeholders and turned business needs into technical deliverables.</li></ul><div class="tags"><span>Team leadership</span><span>Node.js</span><span>Angular</span><span>MongoDB</span><span>PHP</span><span>Lead generation</span></div></div></div></div>
+  </div></div><div class="job reveal open"><div class="card spot">
+    <button class="hd" type="button" aria-expanded="true" aria-controls="jb2">
+      <div class="t">Software Engineer <em>@ SignDesk</em></div>
+      <div class="w">Oct 2018 – Jan 2023 · Bengaluru</div>
+      <div class="dur"><span class="pill">4 yrs 3 mos</span><span class="chev"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></div>
+    </button>
+    <div class="body" id="jb2"><div><div class="inner"><ul><li>Built and maintained back-end services and RESTful APIs in Node.js and PHP.</li><li>Built the B2C digital stamping flow and order-tracking dashboard for LegalDesk (PHP, WordPress, MySQL).</li><li>Designed and shipped new features and back-end enhancements from product requirements.</li><li>Investigated and fixed production issues, defects and performance bottlenecks.</li></ul><div class="tags"><span>Node.js</span><span>PHP</span><span>WordPress</span><span>REST APIs</span><span>MySQL</span></div></div></div></div>
+  </div></div><!--/pre:jobs--></div>
+  </section>
+
+  <section id="projects">
+    <div class="eyebrow reveal"><span data-i="layers"></span>Projects</div>
+    <h2 class="reveal">Products I've worked on</h2>
+    <p class="sub reveal">Live products in FinTech, LegalTech and US consumer reviews.</p>
+    <div class="projects" id="projects-list"><!--pre:projects--><article class="proj panel spot reveal"><h3><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14h6l1 4H8l1-4Z"/><path d="M12 14V9a3 3 0 1 1 3-3M5 21h14"/></svg>Digital Stamping Platform</h3><div class="pmeta"><span class="dom">FinTech · India</span><span>Melento (formerly SignDesk) · 2024 – present</span></div><p class="pwhat">One of Melento’s products: an enterprise platform that lets businesses pay stamp duty and stamp their agreements digitally, without physical stamp paper.</p><p class="pscale">Melento reports 3,000+ enterprise customers.</p><ul class="pwork"><li>Lead the 8+ engineer team building it: architecture, delivery, code reviews and production support.</li><li>Cut MongoDB query time by 50% (cluster M300 → M80), brought API responses to 1–1.5 s and production tickets down to 200.</li></ul><div class="tags"><span>Node.js</span><span>MongoDB</span><span>Redis</span><span>API security</span><span>Observability</span></div><div class="plink"><a href="https://melento.ai/" target="_blank" rel="noopener">melento.ai<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div></article><article class="proj panel spot reveal"><h3><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg>LegalDesk</h3><div class="pmeta"><span class="dom">LegalTech · India</span><span>SignDesk · 2018 – 2023</span></div><p class="pwhat">Do-it-yourself platform for legal documents online: rental agreements, affidavits, power of attorney and wills, with e-stamp paper, Aadhaar eSign and doorstep delivery.</p><p class="pscale">LegalDesk reports 200+ document types and over a million users.</p><ul class="pwork"><li>Built the B2C digital stamping flow, so individuals can buy e-stamp paper for their documents online.</li><li>Built the user dashboard where customers track their stamping orders.</li></ul><div class="tags"><span>PHP</span><span>WordPress</span><span>MySQL</span><span>Digital stamping</span><span>B2C</span></div><div class="plink"><a href="https://legaldesk.com/" target="_blank" rel="noopener">legaldesk.com<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div></article><article class="proj panel spot reveal"><h3><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 7.8 8 9 4.6-1.2 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>HomeWarrantyReviews.com</h3><div class="pmeta"><span class="dom">Consumer reviews · US</span><span>Enclever · 2023 – 2024</span></div><p class="pwhat">US site for comparing home warranty companies: rankings, annual awards, verified consumer reviews, free-quote requests passed to providers, and a complaint resolution program.</p><p class="pscale">Nearly 100,000 consumer reviews; online since 2006.</p><ul class="pwork"><li>Built the lead collection forms, and the system that manages leads and delivers them to lead buyers (home warranty companies).</li><li>Worked on conversion rate optimisation (CRO) and SEO to grow traffic and lead volume.</li></ul><div class="tags"><span>Angular</span><span>PHP</span><span>WordPress</span><span>MySQL</span><span>Lead generation</span><span>CRO</span><span>SEO</span></div><div class="plink"><a href="https://www.homewarrantyreviews.com/" target="_blank" rel="noopener">homewarrantyreviews.com<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div></article><article class="proj panel spot reveal"><h3><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M16 5.5a3 3 0 0 1 0 5.5M18 14c2 .8 3 2.8 3 6"/></svg>Consumera</h3><div class="pmeta"><span class="dom">Consumer research · US</span><span>Enclever · 2023 – 2024</span></div><p class="pwhat">Review and comparison platform covering home warranties, solar, home security, pest control, HVAC and personal finance, with buying guides and calculators.</p><ul class="pwork"><li>Built the back-end application that manages the leads the site generates.</li><li>Built a complete lead distribution dashboard for sending leads to buyers.</li></ul><div class="tags"><span>MongoDB</span><span>Express.js</span><span>Angular</span><span>Node.js</span><span>MEAN stack</span><span>Lead distribution</span></div><div class="plink"><a href="https://consumera.com/" target="_blank" rel="noopener">consumera.com<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div></article><!--/pre:projects--></div>
   </section>
 
   <section id="skills">
@@ -381,11 +422,8 @@ dialog#pal::backdrop{background:rgba(6,14,18,.55);backdrop-filter:blur(4px)}
     <h2 class="reveal">The toolkit</h2>
     <p class="sub reveal">Filter by area.</p>
     <div class="chips reveal" id="chips" role="group" aria-label="Skill filter"></div>
-    <div class="skills reveal" id="skills-list"></div>
-    <div class="grid2">
-      <div class="panel spot reveal"><h3><span data-i="layers"></span>Core competencies</h3><div class="comp" id="comp"></div></div>
-      <div class="panel spot reveal"><h3><span data-i="users"></span>How I work</h3><div class="soft" id="soft"></div></div>
-    </div>
+    <div class="skills reveal" id="skills-list"><!--pre:skills--><span class="skill" data-g="Languages"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></svg>JavaScript</span><span class="skill" data-g="Languages"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></svg>TypeScript</span><span class="skill" data-g="Languages"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></svg>PHP</span><span class="skill" data-g="Back-end"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></svg>Node.js</span><span class="skill" data-g="Back-end"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></svg>Express.js</span><span class="skill" data-g="Back-end"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></svg>REST APIs</span><span class="skill" data-g="Back-end"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></svg>Microservices</span><span class="skill" data-g="Front-end & CMS"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>Angular</span><span class="skill" data-g="Front-end & CMS"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>WordPress</span><span class="skill" data-g="Data"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>MongoDB</span><span class="skill" data-g="Data"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>MySQL</span><span class="skill" data-g="Data"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>PostgreSQL</span><span class="skill" data-g="Data"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>Redis</span><span class="skill" data-g="DevOps"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="9" r="2"/><path d="M6 7v10M18 11c0 4-6 3-12 6"/></svg>Git</span><span class="skill" data-g="DevOps"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="9" r="2"/><path d="M6 7v10M18 11c0 4-6 3-12 6"/></svg>GitHub Actions</span><span class="skill" data-g="DevOps"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="9" r="2"/><path d="M6 7v10M18 11c0 4-6 3-12 6"/></svg>CI/CD</span><span class="skill" data-g="DevOps"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="9" r="2"/><path d="M6 7v10M18 11c0 4-6 3-12 6"/></svg>Linux</span><span class="skill" data-g="Leadership"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M16 5.5a3 3 0 0 1 0 5.5M18 14c2 .8 3 2.8 3 6"/></svg>Agile / Scrum</span><span class="skill" data-g="Leadership"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M16 5.5a3 3 0 0 1 0 5.5M18 14c2 .8 3 2.8 3 6"/></svg>Mentoring</span><span class="skill" data-g="Leadership"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M16 5.5a3 3 0 0 1 0 5.5M18 14c2 .8 3 2.8 3 6"/></svg>Sprint planning</span><span class="skill" data-g="Leadership"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M16 5.5a3 3 0 0 1 0 5.5M18 14c2 .8 3 2.8 3 6"/></svg>Stakeholder management</span><!--/pre:skills--></div>
+    <div class="panel spot reveal comp-panel"><h3><span data-i="layers"></span>Core competencies</h3><div class="comp" id="comp"><!--pre:comp--><span>Performance optimisation</span><span>Database optimisation</span><span>Technical architecture & design</span><span>Requirement gathering & analysis</span><span>Technical documentation</span><span>SDLC & project management</span><!--/pre:comp--></div></div>
   </section>
 
   <section id="playground">
@@ -411,12 +449,7 @@ dialog#pal::backdrop{background:rgba(6,14,18,.55);backdrop-filter:blur(4px)}
   </section>
 
   <section>
-    <div class="two">
-      <div class="panel spot reveal">
-        <h3><span data-i="stamp"></span>Digital Stamping Platform · FinTech</h3>
-        <p style="margin:0 0 12px;color:var(--muted)">A FinTech platform I lead end to end at Melento: back-end delivery, sprint planning, code reviews, production support and mentoring. I work with product and business teams to turn requirements into reliable services.</p>
-        <div class="tags"><span>Node.js</span><span>MongoDB</span><span>Redis</span><span>API security</span><span>Observability</span><span>Enterprise rollouts</span></div>
-      </div>
+    <div>
       <div class="panel spot reveal">
         <h3><span data-i="cap"></span>Education</h3>
         <div class="edu">
@@ -432,12 +465,12 @@ dialog#pal::backdrop{background:rgba(6,14,18,.55);backdrop-filter:blur(4px)}
     <div class="cta reveal">
       <div class="eyebrow" style="color:#F2B63D"><span data-i="mail"></span>Contact</div>
       <h2>Let's build something reliable.</h2>
-      <p>Open to back-end and engineering leadership roles in Bengaluru or remote. The quickest way to reach me is email.</p>
+      <p>Open to back-end and engineering leadership roles in Bengaluru or remote. Notice period: under 15 days. The quickest way to reach me is email.</p>
       <div class="btns">
         <a class="btn primary" href="mailto:madhuresh335@gmail.com?subject=Opportunity%20for%20Madhuresh"><span data-i="mail"></span>madhuresh335@gmail.com</a>
         <button class="btn" type="button" id="copy"><span data-i="copy"></span>Copy email</button>
         <a class="btn" href="https://www.linkedin.com/in/madhuresh-u/" target="_blank" rel="noopener"><span data-i="linkedin"></span>LinkedIn</a>
-        <a class="btn" href="madhuresh_u_resume.pdf" download><span data-i="download"></span>Resume</a>
+        <a class="btn" href="madhuresh_u_resume.pdf" target="_blank" rel="noopener"><span data-i="external"></span>Resume</a>
       </div>
     </div>
   </section>
@@ -466,61 +499,80 @@ const metrics = [
  {i:"db",n:"50%",l:"Faster MongoDB queries",h:"Cut MongoDB query time and lowered cost",
   p:"Optimised MongoDB operations, which cut query execution time by 50% and let the cluster drop from the M300 tier to M80, lowering infrastructure cost.",
   how:["MongoDB operations","Data models & indexing","Cluster right-sizing"],
-  rows:[{k:"Query execution time",b:"Baseline",bv:100,a:"50% less",av:50,d:"−50%"},{k:"MongoDB cluster tier",b:"M300",bv:100,a:"M80",av:27,d:"Smaller tier"}]},
- {i:"bolt",n:"30%",l:"Faster APIs",h:"Quicker API responses",
-  p:"Reduced API response time by 30%, improving application responsiveness and the overall user experience.",
-  how:["API optimisation","Caching","Code refactoring"],
-  rows:[{k:"API response time",b:"Baseline",bv:100,a:"30% less",av:70,d:"−30%"}]},
- {i:"gauge",n:"30%",l:"Better performance",h:"Faster back-end overall",
-  p:"Improved back-end application performance by 30%.",
-  how:["API optimisation","Database tuning","Caching","Refactoring"],
-  rows:[{k:"Back-end performance",b:"Baseline",bv:77,a:"30% better",av:100,d:"+30%"}]},
- {i:"shield",n:"40%",l:"Fewer incidents",h:"Fewer production incidents",
-  p:"Reduced production incidents by 40%, making the platform more stable for customers.",
+  rows:[{k:"MongoDB cluster tier",b:"M300",bv:100,a:"M80",av:27,d:"Smaller tier"}]},
+ {i:"bolt",n:"30%",l:"Faster APIs",h:"API responses down to 1–1.5 s",
+  p:"Cut API response time by 30%, from roughly 1.4–2.1 s to 1–1.5 s, through API optimisation, caching, database tuning and refactoring.",
+  how:["API optimisation","Caching","Database tuning","Refactoring"],
+  rows:[{k:"API response time",b:"~1.4–2.1 s",bv:100,a:"1–1.5 s",av:70,d:"−30%"}]},
+ {i:"shield",n:"40%",l:"Fewer incidents",h:"Production tickets down to 200",
+  p:"Reduced production incidents by 40%, from about 330 tickets to 200, by adding monitoring and alerting and fixing root causes instead of symptoms.",
   how:["Proactive monitoring","Root-cause analysis","Preventive fixes"],
-  rows:[{k:"Production incidents",b:"Baseline",bv:100,a:"40% fewer",av:60,d:"−40%"}]},
- {i:"calendar",n:"25%",l:"Predictable sprints",h:"More predictable delivery",
-  p:"Improved sprint delivery predictability by 25%, so stakeholders could plan around what the team committed to.",
+  rows:[{k:"Production incident tickets",b:"~330",bv:100,a:"200",av:60,d:"−40%"}]},
+ {i:"calendar",n:"25%",l:"More delivered per sprint",h:"16–19 tasks delivered per sprint",
+  p:"Raised average delivery from 13–15 to 16–19 tasks per sprint (+25%) through structured estimation and planning, so stakeholders could plan around what the team committed to.",
   how:["Structured estimation","Sprint planning","Prioritisation","Delivery tracking"],
-  rows:[{k:"Sprint predictability",b:"Baseline",bv:80,a:"25% higher",av:100,d:"+25%"}]}
+  rows:[{k:"Tasks delivered per sprint (average)",b:"13–15",bv:80,a:"16–19",av:100,d:"+25%"}]}
 ];
 const jobs = [
- {t:"Development Team Lead",c:"Melento",from:[2024,3],to:null,loc:"Bengaluru",
+ {t:"Development Team Lead",c:"Melento (formerly SignDesk)",from:[2024,3],to:null,loc:"Bengaluru",
   growth:[["Subject Matter Expert","2024 – 2025"],["Development Team Lead","2025 – present"]],
-  b:["Lead 8+ software engineers designing and building a Digital Stamping platform in FinTech.",
-     "Own end-to-end execution: sprint planning, effort estimation, release planning, prioritisation and delivery.",
-     "Drive technical design, solution architecture, hands-on back-end work, code reviews and production deployments.",
-     "Technical point of contact for product managers and business stakeholders.",
-     "Lead major enterprise implementations from planning through deployment and stabilisation.",
-     "Resolve production issues with root-cause analysis and long-term fixes.",
-     "Set API security practices: authentication, authorisation, input validation and secure data exchange.",
-     "Design data models, indexing strategies and caching; drive technical-debt reduction and legacy modernisation.",
-     "Set up logging, monitoring, alerting and observability.",
-     "Mentor engineers and set coding standards, guidelines and engineering best practices."],
+  b:["Lead 8+ engineers building a Digital Stamping platform in FinTech, owning sprint planning, estimation, releases and delivery; raised average sprint delivery from 13–15 to 16–19 tasks (+25%).",
+     "Cut MongoDB query time by 50% by reworking data models, indexes and caching, which let the cluster drop from M300 to M80 and lowered infrastructure cost.",
+     "Brought API response times down 30%, to 1–1.5 s, through API optimisation, caching and refactoring.",
+     "Reduced production incidents by 40%, to 200 tickets, by setting up logging, monitoring and alerting and fixing root causes rather than symptoms.",
+     "Drive technical design, architecture, code reviews and production deployments, and set the API security practices: authentication, authorisation and input validation.",
+     "Technical lead for enterprise implementations from planning to stabilisation, working with product and business stakeholders; mentor engineers and set coding standards."],
   tags:["Node.js","Express.js","MongoDB","Redis","GitHub Actions","Team of 8+"]},
- {t:"Development Team Lead",c:"Enclever",from:[2023,0],to:[2024,3],loc:"Bengaluru",
-  b:["Led a team delivering back-end services and web applications on time and to a high standard.",
+ {t:"Development Team Lead",c:"Enclever (SignDesk spin-off)",from:[2023,0],to:[2024,3],loc:"Bengaluru",
+  b:["Led the team on a SignDesk project that was spun out as Enclever, through to completion, then returned to SignDesk.",
+     "Built lead capture, management and distribution for HomeWarrantyReviews.com and Consumera: lead forms, a MEAN-stack lead back end and a dashboard that distributes leads to buyers.",
+     "Led a team delivering back-end services and web applications on time and to a high standard.",
      "Managed sprint planning, prioritisation, delivery tracking and code reviews.",
      "Mentored developers through design discussions, troubleshooting and continuous feedback.",
      "Gathered requirements with stakeholders and turned business needs into technical deliverables."],
-  tags:["Team leadership","Agile / Scrum","Code review","Node.js"]},
+  tags:["Team leadership","Node.js","Angular","MongoDB","PHP","Lead generation"]},
  {t:"Software Engineer",c:"SignDesk",from:[2018,9],to:[2023,0],loc:"Bengaluru",
   b:["Built and maintained back-end services and RESTful APIs in Node.js and PHP.",
+     "Built the B2C digital stamping flow and order-tracking dashboard for LegalDesk (PHP, WordPress, MySQL).",
      "Designed and shipped new features and back-end enhancements from product requirements.",
      "Investigated and fixed production issues, defects and performance bottlenecks."],
-  tags:["Node.js","PHP","REST APIs","MySQL"]}
+  tags:["Node.js","PHP","WordPress","REST APIs","MySQL"]}
 ];
 const skills = [
  ["Languages","JavaScript"],["Languages","TypeScript"],["Languages","PHP"],
  ["Back-end","Node.js"],["Back-end","Express.js"],["Back-end","REST APIs"],["Back-end","Microservices"],
+ ["Front-end & CMS","Angular"],["Front-end & CMS","WordPress"],
  ["Data","MongoDB"],["Data","MySQL"],["Data","PostgreSQL"],["Data","Redis"],
  ["DevOps","Git"],["DevOps","GitHub Actions"],["DevOps","CI/CD"],["DevOps","Linux"],
- ["Leadership","Agile / Scrum"],["Leadership","Mentoring"],["Leadership","Sprint planning"],["Leadership","Stakeholder management"],
- ["AI tools","ChatGPT"],["AI tools","Claude"],["AI tools","GitHub Copilot"]
+ ["Leadership","Agile / Scrum"],["Leadership","Mentoring"],["Leadership","Sprint planning"],["Leadership","Stakeholder management"]
 ];
-const competencies = ["Back-end software development","RESTful API development","Performance optimisation","Database optimisation","Technical architecture & design","CI/CD","Agile / Scrum","Sprint planning & delivery","Stakeholder management","Requirement gathering & analysis","Technical documentation","SDLC & project management"];
-const softSkills = ["Team leader","Communicator & collaborator","Planner & innovator","Decision-maker","Problem-solver","Adaptable"];
 const roles = ["reliable back-end systems","faster APIs","leaner MongoDB clusters","predictable sprints","strong engineering teams"];
+const projects = [
+ {name:"Digital Stamping Platform",i:"stamp",domain:"FinTech · India",where:"Melento (formerly SignDesk) · 2024 – present",url:"https://melento.ai/",
+  what:"One of Melento’s products: an enterprise platform that lets businesses pay stamp duty and stamp their agreements digitally, without physical stamp paper.",
+  scale:"Melento reports 3,000+ enterprise customers.",
+  work:["Lead the 8+ engineer team building it: architecture, delivery, code reviews and production support.",
+        "Cut MongoDB query time by 50% (cluster M300 → M80), brought API responses to 1–1.5 s and production tickets down to 200."],
+  tags:["Node.js","MongoDB","Redis","API security","Observability"]},
+ {name:"LegalDesk",i:"briefcase",domain:"LegalTech · India",where:"SignDesk · 2018 – 2023",url:"https://legaldesk.com/",
+  what:"Do-it-yourself platform for legal documents online: rental agreements, affidavits, power of attorney and wills, with e-stamp paper, Aadhaar eSign and doorstep delivery.",
+  scale:"LegalDesk reports 200+ document types and over a million users.",
+  work:["Built the B2C digital stamping flow, so individuals can buy e-stamp paper for their documents online.",
+        "Built the user dashboard where customers track their stamping orders."],
+  tags:["PHP","WordPress","MySQL","Digital stamping","B2C"]},
+ {name:"HomeWarrantyReviews.com",i:"shield",domain:"Consumer reviews · US",where:"Enclever · 2023 – 2024",url:"https://www.homewarrantyreviews.com/",
+  what:"US site for comparing home warranty companies: rankings, annual awards, verified consumer reviews, free-quote requests passed to providers, and a complaint resolution program.",
+  scale:"Nearly 100,000 consumer reviews; online since 2006.",
+  work:["Built the lead collection forms, and the system that manages leads and delivers them to lead buyers (home warranty companies).",
+        "Worked on conversion rate optimisation (CRO) and SEO to grow traffic and lead volume."],
+  tags:["Angular","PHP","WordPress","MySQL","Lead generation","CRO","SEO"]},
+ {name:"Consumera",i:"users",domain:"Consumer research · US",where:"Enclever · 2023 – 2024",url:"https://consumera.com/",
+  what:"Review and comparison platform covering home warranties, solar, home security, pest control, HVAC and personal finance, with buying guides and calculators.",
+  work:["Built the back-end application that manages the leads the site generates.",
+        "Built a complete lead distribution dashboard for sending leads to buyers."],
+  tags:["MongoDB","Express.js","Angular","Node.js","MEAN stack","Lead distribution"]}
+];
+const competencies = ["Performance optimisation","Database optimisation","Technical architecture & design","Requirement gathering & analysis","Technical documentation","SDLC & project management"];
 
 const P={
 mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
@@ -556,19 +608,43 @@ globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M1
 arrow:'<path d="M5 12h14m0 0-5-5m5 5-5 5"/>',
 external:'<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>'};
 const ic=n=>`<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]||""}</svg>`;
-const GI={"Languages":"code","Back-end":"server","Data":"db","DevOps":"branch","Leadership":"users","AI tools":"spark","All":"layers"};
+const GI={"Languages":"code","Back-end":"server","Front-end & CMS":"globe","Data":"db","DevOps":"branch","Leadership":"users","All":"layers"};
+
+/* ---------- HTML templates ----------
+   Shared with tools/prerender.js, which writes the same HTML into this file between "pre:" comment markers,
+   so crawlers, link previews, ATS scrapers and no-JS readers see the content. The script below re-renders over it. */
+const now=new Date();
+const months=(a,b)=>(b.getFullYear()-a.getFullYear())*12+(b.getMonth()-a.getMonth());
+const fmtDur=m=>{const y=Math.floor(m/12),r=m%12;return [y?`${y} yr${y>1?"s":""}`:"",r?`${r} mo${r>1?"s":""}`:""].filter(Boolean).join(" ")||"1 mo"};
+const MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const fmtM=a=>a?`${MN[a[1]]} ${a[0]}`:"Present";
+const T={
+  /* pre: static copy, so bars are drawn at full width instead of animating from 0 */
+  tab:(m,i)=>`<button type="button" role="tab" id="tab${i}" aria-controls="detail" aria-selected="${i===0}" tabindex="${i===0?0:-1}"><span class="mi">${ic(m.i)}</span><b>${m.n}</b><span class="l">${m.l}</span></button>`,
+  metric:(m,pre)=>{const w=v=>pre?` style="width:${v}%"`:"";
+    const rows=m.rows.map(r=>`<div class="vsrow"><div class="vk">${r.k}</div><div class="vs"><div class="side before"><small>Before</small><strong>${r.b}</strong><div class="track"><div class="fill" data-w="${r.bv}"${w(r.bv)}></div></div></div><div class="vsb" aria-hidden="true">vs</div><div class="side after"><span class="delta">${r.d}</span><small>After</small><strong>${r.a}</strong><div class="track"><div class="fill" data-w="${r.av}"${w(r.av)}></div></div></div></div></div>`).join("");
+    return `<div class="swap"><h3>${m.h}</h3><p>${m.p}</p><div class="how">${m.how.map(h=>`<span>${h}</span>`).join("")}</div>${rows}</div>`},
+  job:(j,i,pre)=>{const cur=!j.to,open=cur||pre,dur=fmtDur(months(new Date(j.from[0],j.from[1]),cur?now:new Date(j.to[0],j.to[1])));
+    const growth=j.growth?`<div class="growth">${j.growth.map((g,k)=>`${k?`<span class="arr">${ic("arrow")}</span>`:""}<div class="g${k===j.growth.length-1?" on":""}"><b>${g[0]}</b>${g[1]}</div>`).join("")}</div>`:"";
+    return `<div class="job reveal${cur?" current":""}${open?" open":""}"><div class="card spot">
+    <button class="hd" type="button" aria-expanded="${open}" aria-controls="jb${i}">
+      <div class="t">${j.t} <em>@ ${j.c}</em></div>
+      <div class="w">${fmtM(j.from)} – ${fmtM(j.to)} · ${j.loc}</div>
+      <div class="dur"><span class="pill${cur?" now":""}">${cur?"● Current · ":""}${dur}</span><span class="chev">${ic("chev")}</span></div>
+    </button>
+    <div class="body" id="jb${i}"><div><div class="inner">${growth}<ul>${j.b.map(x=>`<li>${x}</li>`).join("")}</ul><div class="tags">${j.tags.map(t=>`<span>${t}</span>`).join("")}</div></div></div></div>
+  </div></div>`},
+  project:p=>`<article class="proj panel spot reveal"><h3>${ic(p.i)}${p.name}</h3><div class="pmeta"><span class="dom">${p.domain}</span>${p.where?`<span>${p.where}</span>`:""}</div><p class="pwhat">${p.what}</p>${p.scale?`<p class="pscale">${p.scale}</p>`:""}<ul class="pwork">${p.work.map(w=>`<li>${w}</li>`).join("")}</ul>${p.tags?`<div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join("")}</div>`:""}<div class="plink">${p.url?`<a href="${p.url}" target="_blank" rel="noopener">${p.url.replace(/^https?:\/\/(www\.)?/,"").replace(/\/$/,"")}${ic("external")}</a>`:`<span>Enterprise product, not publicly listed</span>`}</div></article>`,
+  skill:s=>`<span class="skill" data-g="${s[0]}">${ic(GI[s[0]])}${s[1]}</span>`,
+  pill:c=>`<span>${c}</span>`
+};
 const paint=(root=document)=>root.querySelectorAll("[data-i]").forEach(e=>e.innerHTML=ic(e.dataset.i));
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
 /* ---------- dates ---------- */
-const now=new Date();
-const months=(a,b)=>(b.getFullYear()-a.getFullYear())*12+(b.getMonth()-a.getMonth());
 const yrs=Math.floor(months(START,now)/12);
 document.querySelectorAll(".yrs").forEach(e=>{e.textContent=yrs;if(e.dataset.to)e.dataset.to=yrs});
-const fmtDur=m=>{const y=Math.floor(m/12),r=m%12;return [y?`${y} yr${y>1?"s":""}`:"",r?`${r} mo${r>1?"s":""}`:""].filter(Boolean).join(" ")||"1 mo"};
-const MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-const fmtM=a=>a?`${MN[a[1]]} ${a[0]}`:"Present";
 
 /* ---------- hero name ---------- */
 (()=>{const h=$("name"),txt="Madhuresh U";h.setAttribute("aria-label",txt);
@@ -601,11 +677,12 @@ const ym=a=>a?`${a[0]}-${String(a[1]+1).padStart(2,"0")}`:"present";
 const api={
   me:()=>({name:"Madhuresh U",role:"Development Team Lead",company:"Melento",experience_since:"2018-10",team_size:"8+",
     domain:"FinTech · Digital Stamping",stack:["Node.js","Express.js","MongoDB","Redis","TypeScript"],
-    location:"Bengaluru / Remote",open_to_work:true}),
+    location:"Bengaluru / Remote",open_to_work:true,notice_period:"under 15 days"}),
   experience:()=>jobs.map(j=>({title:j.t,company:j.c,location:j.loc,from:ym(j.from),to:ym(j.to)})),
-  impact:()=>metrics.map(m=>({result:m.l,change:m.n,how:m.how})),
+  impact:()=>metrics.map(m=>({result:m.l,change:m.n,measured:m.rows.map(r=>({metric:r.k,before:r.b,after:r.a})),how:m.how})),
   skills:g=>{if(g==="all"){const out={};skills.forEach(s=>(out[s[0]]=out[s[0]]||[]).push(s[1]));return {count:skills.length,groups:out}}
     const list=skills.filter(s=>slug(s[0])===g);return {group:list[0][0],count:list.length,skills:list.map(s=>s[1])}},
+  projects:()=>projects.map(p=>({name:p.name,domain:p.domain,...(p.where?{company:p.where}:{}),url:p.url,what:p.what,my_work:p.work})),
   contact:()=>({message:"Thanks for stopping by. Let's talk.",email:EMAIL,linkedin:LINKEDIN,resume:SITE+"/madhuresh_u_resume.pdf",website:SITE})
 };
 /* real request: the Cloudflare Worker (clean URLs) first, then this site's static JSON, then the built-in copy */
@@ -645,38 +722,25 @@ runHero();
 
 /* ---------- impact tabs ---------- */
 const ml=$("mlist");
-metrics.forEach((m,i)=>{
-  const b=document.createElement("button");
-  b.type="button";b.setAttribute("role","tab");b.id="tab"+i;b.setAttribute("aria-controls","detail");
-  b.innerHTML=`<span class="mi">${ic(m.i)}</span><b>${m.n}</b><span class="l">${m.l}</span>`;
+ml.innerHTML=metrics.map(T.tab).join("");
+[...ml.children].forEach((b,i)=>{
   b.onclick=()=>showMetric(i);
   b.onkeydown=e=>{const k=e.key;let n=null;
     if(k==="ArrowDown"||k==="ArrowRight")n=(i+1)%metrics.length;else if(k==="ArrowUp"||k==="ArrowLeft")n=(i-1+metrics.length)%metrics.length;else if(k==="Home")n=0;else if(k==="End")n=metrics.length-1;
     if(n!==null){e.preventDefault();showMetric(n);ml.children[n].focus()}};
-  ml.appendChild(b);
 });
 function showMetric(i){
   const m=metrics[i];
   [...ml.children].forEach((b,j)=>{b.setAttribute("aria-selected",j===i);b.tabIndex=j===i?0:-1});
   $("detail").setAttribute("aria-labelledby","tab"+i);
-  const rows=m.rows.map(r=>`<div class="vsrow"><div class="vk">${r.k}</div><div class="vs"><div class="side before"><small>Before</small><strong>${r.b}</strong><div class="track"><div class="fill" data-w="${r.bv}"></div></div></div><div class="vsb" aria-hidden="true">vs</div><div class="side after"><span class="delta">${r.d}</span><small>After</small><strong>${r.a}</strong><div class="track"><div class="fill" data-w="${r.av}"></div></div></div></div></div>`).join("");
-  $("detail").innerHTML=`<div class="swap"><h3>${m.h}</h3><p>${m.p}</p><div class="how">${m.how.map(h=>`<span>${h}</span>`).join("")}</div>${rows}</div>`;
+  $("detail").innerHTML=T.metric(m);
   requestAnimationFrame(()=>requestAnimationFrame(()=>$("detail").querySelectorAll(".fill").forEach(f=>f.style.width=f.dataset.w+"%")));
 }
 showMetric(0);
 
 /* ---------- experience ---------- */
-$("jobs").insertAdjacentHTML("beforeend",jobs.map((j,i)=>{
-  const cur=!j.to,dur=fmtDur(months(new Date(j.from[0],j.from[1]),cur?now:new Date(j.to[0],j.to[1])));
-  const growth=j.growth?`<div class="growth">${j.growth.map((g,k)=>`${k?`<span class="arr">${ic("arrow")}</span>`:""}<div class="g${k===j.growth.length-1?" on":""}"><b>${g[0]}</b>${g[1]}</div>`).join("")}</div>`:"";
-  return `<div class="job reveal${cur?" current open":""}"><div class="card spot">
-    <button class="hd" type="button" aria-expanded="${cur}" aria-controls="jb${i}">
-      <div class="t">${j.t} <em>@ ${j.c}</em></div>
-      <div class="w">${fmtM(j.from)} – ${fmtM(j.to)} · ${j.loc}</div>
-      <div class="dur"><span class="pill${cur?" now":""}">${cur?"● Current · ":""}${dur}</span><span class="chev">${ic("chev")}</span></div>
-    </button>
-    <div class="body" id="jb${i}"><div><div class="inner">${growth}<ul>${j.b.map(x=>`<li>${x}</li>`).join("")}</ul><div class="tags">${j.tags.map(t=>`<span>${t}</span>`).join("")}</div></div></div></div>
-  </div></div>`}).join(""));
+$("jobs").querySelectorAll(".job").forEach(e=>e.remove()); /* replace the prerendered copy (all roles open) */
+$("jobs").insertAdjacentHTML("beforeend",jobs.map((j,i)=>T.job(j,i)).join(""));
 const setJob=(job,open)=>{job.classList.toggle("open",open);job.querySelector(".hd").setAttribute("aria-expanded",open)};
 document.querySelectorAll(".job .hd").forEach(b=>b.onclick=()=>{const j=b.closest(".job");setJob(j,!j.classList.contains("open"));syncExpand()});
 const syncExpand=()=>{const all=[...document.querySelectorAll(".job")].every(j=>j.classList.contains("open"));$("expand-all").textContent=all?"Collapse all":"Expand all";return all};
@@ -687,14 +751,14 @@ const groups=["All",...new Set(skills.map(s=>s[0]))];
 let active="All";
 function drawSkills(focus){
   $("chips").innerHTML=groups.map(g=>`<button type="button" class="chip" aria-pressed="${g===active}" data-g="${g}">${ic(GI[g])}${g}<span class="c">${g==="All"?skills.length:skills.filter(s=>s[0]===g).length}</span></button>`).join("");
-  if(!$("skills-list").children.length)$("skills-list").innerHTML=skills.map(s=>`<span class="skill" data-g="${s[0]}">${ic(GI[s[0]])}${s[1]}</span>`).join("");
   $("skills-list").querySelectorAll(".skill").forEach(s=>s.classList.toggle("dim",!(active==="All"||s.dataset.g===active)));
   $("chips").querySelectorAll(".chip").forEach(c=>c.onclick=()=>{active=c.dataset.g;drawSkills(true)});
   if(focus)$("chips").querySelector(`[data-g="${active}"]`).focus();
 }
+$("skills-list").innerHTML=skills.map(T.skill).join("");
 drawSkills();
-$("comp").innerHTML=competencies.map(c=>`<span>${c}</span>`).join("");
-$("soft").innerHTML=softSkills.map(c=>`<span>${c}</span>`).join("");
+$("comp").innerHTML=competencies.map(T.pill).join("");
+$("projects-list").innerHTML=projects.map(T.project).join("");
 
 /* ---------- API playground ---------- */
 const eps=[
@@ -702,6 +766,7 @@ const eps=[
   {m:"GET",p:"/api/experience",d:"Roles and dates",f:()=>api.experience()},
   {m:"GET",p:"/api/impact",d:"Measured results",f:()=>api.impact()},
   {m:"GET",p:"/api/skills",d:"All skills, or filter with ?group=",q:true,f:g=>api.skills(g)},
+  {m:"GET",p:"/api/projects",d:"Products I've worked on",f:()=>api.projects()},
   {m:"GET",p:"/api/contact",d:"How to reach me",f:()=>api.contact(),cta:true}
 ];
 let ep=0;
@@ -776,13 +841,14 @@ const go=id=>()=>document.querySelector(id).scrollIntoView({behavior:reduce?"aut
 const cmds=[
   {l:"Go to Impact",i:"trend",f:go("#impact"),k:"results metrics"},
   {l:"Go to Experience",i:"briefcase",f:go("#experience"),k:"jobs work history"},
+  {l:"Go to Projects",i:"layers",f:go("#projects"),k:"products legaldesk consumera home warranty stamping"},
   {l:"Go to Skills",i:"code",f:go("#skills"),k:"stack tech"},
   {l:"Open API playground",i:"terminal",f:go("#playground"),k:"json"},
   {l:"Go to Contact",i:"mail",f:go("#contact"),k:"hire"},
   {l:"Copy email address",i:"copy",f:copyEmail,k:"clipboard",h:EMAIL},
   {l:"Send an email",i:"mail",f:()=>location.href="mailto:"+EMAIL,k:"contact"},
   {l:"Open LinkedIn",i:"linkedin",f:()=>open(LINKEDIN,"_blank","noopener"),k:"profile",h:"↗"},
-  {l:"Download resume (PDF)",i:"download",f:()=>{const a=document.createElement("a");a.href="madhuresh_u_resume.pdf";a.download="";a.click()},k:"cv"},
+  {l:"Open resume (PDF)",i:"external",f:()=>open("madhuresh_u_resume.pdf","_blank","noopener"),k:"cv download",h:"↗"},
   {l:"Toggle light / dark theme",i:"moon",f:toggleTheme,k:"dark mode"},
   {l:"Replay terminal intro",i:"play",f:()=>{scrollTo({top:0,behavior:reduce?"auto":"smooth"});runHero()},k:"animation"}
 ];

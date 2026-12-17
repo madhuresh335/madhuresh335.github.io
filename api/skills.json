@@ -1,5 +1,5 @@
 {
-  "count": 22,
+  "count": 21,
   "groups": {
     "Languages": [
       "JavaScript",
@@ -11,6 +11,10 @@
       "Express.js",
       "REST APIs",
       "Microservices"
+    ],
+    "Front-end & CMS": [
+      "Angular",
+      "WordPress"
     ],
     "Data": [
       "MongoDB",
@@ -29,11 +33,6 @@
       "Mentoring",
       "Sprint planning",
       "Stakeholder management"
-    ],
-    "AI tools": [
-      "ChatGPT",
-      "Claude",
-      "GitHub Copilot"
     ]
   }
 }

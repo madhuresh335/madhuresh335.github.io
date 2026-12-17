@@ -2,6 +2,13 @@
   {
     "result": "Faster MongoDB queries",
     "change": "50%",
+    "measured": [
+      {
+        "metric": "MongoDB cluster tier",
+        "before": "M300",
+        "after": "M80"
+      }
+    ],
     "how": [
       "MongoDB operations",
       "Data models & indexing",
@@ -11,25 +18,30 @@
   {
     "result": "Faster APIs",
     "change": "30%",
+    "measured": [
+      {
+        "metric": "API response time",
+        "before": "~1.4–2.1 s",
+        "after": "1–1.5 s"
+      }
+    ],
     "how": [
       "API optimisation",
       "Caching",
-      "Code refactoring"
-    ]
-  },
-  {
-    "result": "Better performance",
-    "change": "30%",
-    "how": [
-      "API optimisation",
       "Database tuning",
-      "Caching",
       "Refactoring"
     ]
   },
   {
     "result": "Fewer incidents",
     "change": "40%",
+    "measured": [
+      {
+        "metric": "Production incident tickets",
+        "before": "~330",
+        "after": "200"
+      }
+    ],
     "how": [
       "Proactive monitoring",
       "Root-cause analysis",
@@ -37,8 +49,15 @@
     ]
   },
   {
-    "result": "Predictable sprints",
+    "result": "More delivered per sprint",
     "change": "25%",
+    "measured": [
+      {
+        "metric": "Tasks delivered per sprint (average)",
+        "before": "13–15",
+        "after": "16–19"
+      }
+    ],
     "how": [
       "Structured estimation",
       "Sprint planning",

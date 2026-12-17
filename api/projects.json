@@ -1,0 +1,46 @@
+[
+  {
+    "name": "Digital Stamping Platform",
+    "domain": "FinTech · India",
+    "company": "Melento (formerly SignDesk) · 2024 – present",
+    "url": "https://melento.ai/",
+    "what": "One of Melento’s products: an enterprise platform that lets businesses pay stamp duty and stamp their agreements digitally, without physical stamp paper.",
+    "my_work": [
+      "Lead the 8+ engineer team building it: architecture, delivery, code reviews and production support.",
+      "Cut MongoDB query time by 50% (cluster M300 → M80), brought API responses to 1–1.5 s and production tickets down to 200."
+    ]
+  },
+  {
+    "name": "LegalDesk",
+    "domain": "LegalTech · India",
+    "company": "SignDesk · 2018 – 2023",
+    "url": "https://legaldesk.com/",
+    "what": "Do-it-yourself platform for legal documents online: rental agreements, affidavits, power of attorney and wills, with e-stamp paper, Aadhaar eSign and doorstep delivery.",
+    "my_work": [
+      "Built the B2C digital stamping flow, so individuals can buy e-stamp paper for their documents online.",
+      "Built the user dashboard where customers track their stamping orders."
+    ]
+  },
+  {
+    "name": "HomeWarrantyReviews.com",
+    "domain": "Consumer reviews · US",
+    "company": "Enclever · 2023 – 2024",
+    "url": "https://www.homewarrantyreviews.com/",
+    "what": "US site for comparing home warranty companies: rankings, annual awards, verified consumer reviews, free-quote requests passed to providers, and a complaint resolution program.",
+    "my_work": [
+      "Built the lead collection forms, and the system that manages leads and delivers them to lead buyers (home warranty companies).",
+      "Worked on conversion rate optimisation (CRO) and SEO to grow traffic and lead volume."
+    ]
+  },
+  {
+    "name": "Consumera",
+    "domain": "Consumer research · US",
+    "company": "Enclever · 2023 – 2024",
+    "url": "https://consumera.com/",
+    "what": "Review and comparison platform covering home warranties, solar, home security, pest control, HVAC and personal finance, with buying guides and calculators.",
+    "my_work": [
+      "Built the back-end application that manages the leads the site generates.",
+      "Built a complete lead distribution dashboard for sending leads to buyers."
+    ]
+  }
+]
