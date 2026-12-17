@@ -4,7 +4,17 @@
     "company": "Melento (formerly SignDesk)",
     "location": "Bengaluru",
     "from": "2024-04",
-    "to": "present"
+    "to": "present",
+    "progression": [
+      {
+        "title": "Subject Matter Expert",
+        "dates": "Apr 2024 – Dec 2024"
+      },
+      {
+        "title": "Development Team Lead",
+        "dates": "Jan 2025 – present"
+      }
+    ]
   },
   {
     "title": "Development Team Lead",

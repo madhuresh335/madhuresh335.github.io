@@ -8,15 +8,14 @@ let html=fs.readFileSync(file,"utf8");
 // Same data and templates the browser uses: everything from the data down to the templates (const T).
 const i=html.indexOf("const EMAIL"),j=html.indexOf("const paint=");
 if(i<0||j<0)throw new Error("data/template markers not found in index.html");
-const code=html.slice(i,j)+"return {metrics,jobs,skills,competencies,projects,T};";
-const {metrics,jobs,skills,competencies,projects,T}=new Function("matchMedia",code)(()=>({matches:false}));
+const code=html.slice(i,j)+"return {metrics,jobs,skills,projects,T};";
+const {metrics,jobs,skills,projects,T}=new Function("matchMedia",code)(()=>({matches:false}));
 
 const parts={
   mlist:metrics.map(T.tab).join(""),
   detail:metrics.map(m=>T.metric(m,true)).join(""),  // every result, so none is hidden behind a tab
   jobs:jobs.map((j,n)=>T.job(j,n,true)).join(""),     // every role open
   skills:skills.map(T.skill).join(""),
-  comp:competencies.map(T.pill).join(""),
   projects:projects.map(T.project).join("")
 };
 for(const [k,v] of Object.entries(parts)){
