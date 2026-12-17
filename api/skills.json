@@ -1,5 +1,5 @@
 {
-  "count": 22,
+  "count": 23,
   "groups": {
     "Languages": [
       "JavaScript",
@@ -10,7 +10,8 @@
       "Node.js",
       "Express.js",
       "REST APIs",
-      "Microservices"
+      "Microservices",
+      "Jest"
     ],
     "Front-end & CMS": [
       "Angular",

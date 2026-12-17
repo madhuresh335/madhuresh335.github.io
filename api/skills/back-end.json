@@ -1,10 +1,11 @@
 {
   "group": "Back-end",
-  "count": 4,
+  "count": 5,
   "skills": [
     "Node.js",
     "Express.js",
     "REST APIs",
-    "Microservices"
+    "Microservices",
+    "Jest"
   ]
 }
