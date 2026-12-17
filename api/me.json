@@ -3,7 +3,15 @@
   "role": "Development Team Lead",
   "company": "Melento",
   "experience_since": "2018-10",
+  "team_lead": [
+    "2023-01 to 2024-04 (Enclever)",
+    "2025-01 to present (Melento)"
+  ],
   "team_size": "8+",
+  "open_to": [
+    "Development Team Lead",
+    "Senior Back-end Developer"
+  ],
   "domain": "FinTech · Digital Stamping",
   "stack": [
     "Node.js",
