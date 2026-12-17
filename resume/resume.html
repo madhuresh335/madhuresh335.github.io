@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Madhuresh U – Resume</title>
+<meta name="author" content="Madhuresh U">
+<!-- Source of the resume PDF: one resume for Team Lead and Senior Back-end Developer roles.
+     Single column, real text, standard headings: built to parse cleanly in ATS.
+     Every entry uses the same two-column line: left = what, right = where/when.
+     Regenerate:  node tools/build-resume.js .  -->
+<style>
+@page{size:A4;margin:14mm 16mm 13mm}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;font-family:Calibri,Carlito,"Segoe UI",Arial,sans-serif;font-size:10.6pt;line-height:1.4;color:#1f2529}
+a{color:inherit;text-decoration:none}
+p{margin:0}
+
+/* header */
+header{text-align:center;padding-bottom:2pt}
+h1{margin:0;font-size:24pt;line-height:1.1;color:#0b4f5c}
+.headline{margin:4pt 0 5pt;font-size:11.6pt;font-weight:700}
+.contact,.avail{font-size:10pt}
+.contact{color:#3a4349}
+.contact span+span:before{content:"|";color:#9aa4aa;margin:0 7pt}
+.avail{margin-top:3pt;color:#0b4f5c;font-weight:700}
+.avail span+span:before{content:"·";margin:0 7pt}
+
+/* section headings: same gap above every section */
+h2{margin:13pt 0 6pt;padding-bottom:2.5pt;font-size:11.6pt;text-transform:uppercase;color:#0b4f5c;border-bottom:1.2pt solid #0b4f5c;break-after:avoid}
+
+/* the one two-column line used everywhere: left = what, right = where/when */
+.line{display:flex;justify-content:space-between;align-items:baseline;gap:14pt;break-after:avoid}
+.line .r{flex:none;white-space:nowrap;color:#3a4349}
+.co{font-size:11pt;font-weight:700;color:#0b4f5c}
+.title{font-weight:700}
+
+/* lists: one indent everywhere */
+ul{margin:3pt 0 0;padding-left:14pt}
+li{margin:0 0 2.6pt;break-inside:avoid}
+li::marker{color:#0b4f5c}
+
+.skills{display:grid;grid-template-columns:31mm 1fr;gap:2.4pt 0}
+.job+.job{margin-top:9pt}
+.edu .line+.line{margin-top:2pt}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>MADHURESH U</h1>
+  <p class="headline">Development Team Lead &nbsp;|&nbsp; Back-end Engineering (Node.js, TypeScript, MongoDB, Redis) &nbsp;|&nbsp; FinTech</p>
+  <p class="contact"><span>+91 88929 37852</span><span><a href="mailto:madhuresh335@gmail.com">madhuresh335@gmail.com</a></span><span><a href="https://www.linkedin.com/in/madhuresh-u/">linkedin.com/in/madhuresh-u</a></span><span><a href="https://madhuresh335.github.io/">madhuresh335.github.io</a></span></p>
+  <p class="avail"><span>Open to Team Lead &amp; Senior Back-end Developer roles</span><span>Bengaluru, India or Remote</span><span>Notice period: under 15 days</span></p>
+</header>
+
+<h2>Summary</h2>
+<p>Development Team Lead with <b>8 years in back-end engineering</b> and <b>3+ years leading teams</b>, currently leading <b>8+ engineers</b> on Melento’s enterprise digital stamping platform. I combine hands-on back-end development with architecture, performance work and on-time delivery. Results as lead: MongoDB query time down <b>50%</b> (Atlas cluster <b>M300 → M80</b>), stamping API response time down <b>30%</b>, customer-raised production tickets down <b>40%</b> and sprint delivery up <b>25%</b>. Earlier built <b>bulk stamping APIs for banks and NBFCs</b>, a MEAN-stack lead distribution system and B2C products for India and US markets.</p>
+
+<h2>Skills</h2>
+<div class="skills">
+  <b>Languages</b><span>JavaScript, TypeScript, PHP</span>
+  <b>Back-end</b><span>Node.js, Express.js, REST APIs, Microservices, API security, error handling</span>
+  <b>Databases</b><span>MongoDB (Atlas), MySQL, Redis (caching, job queues, locks, rate limiting); query optimisation, indexing, data modelling</span>
+  <b>Cloud &amp; DevOps</b><span>AWS (S3, SES), Git, GitHub Actions, CI/CD, Linux, alerting</span>
+  <b>Front-end &amp; CMS</b><span>Angular, WordPress</span>
+  <b>Leadership</b><span>Team leadership (8+ engineers), sprint planning, estimation, release planning, code reviews, root-cause analysis, mentoring, stakeholder management, Agile/Scrum</span>
+</div>
+
+<h2>Experience</h2>
+
+<div class="job">
+  <div class="line"><span class="co">Melento (formerly SignDesk)</span><span class="r">Bengaluru, India</span></div>
+  <div class="line"><span class="title">Development Team Lead</span><span class="r">Jan 2025 – Present</span></div>
+  <div class="line"><span class="title">Subject Matter Expert</span><span class="r">Apr 2024 – Dec 2024</span></div>
+  <ul>
+    <li>Lead a team of <b>8+ engineers</b> on Melento’s enterprise <b>digital stamping platform</b> (Node.js, TypeScript, MongoDB, Redis; a monolith and microservices, both in production and maintained by the team), planning the work, owning on-time delivery and working hands-on alongside the team.</li>
+    <li>Led a MongoDB optimisation that cut query time by <b>50%</b>, planning it and working hands-on with the team: <b>rewrote slow queries, redesigned indexes, added Redis caching</b> and removed unnecessary database calls, allowing the Atlas cluster to be downsized from <b>M300 to M80</b> and lowering infrastructure cost.</li>
+    <li>Planned and worked hands-on on cutting average stamping API response time by <b>30%, to 1–1.5 s</b> (including government stamping service calls): moved email sending and other non-critical work <b>out of the request path (async)</b>, served frequently read data from <b>Redis cache instead of MongoDB</b>, switched file reads and <b>S3 uploads to streams</b> and redesigned the request flow.</li>
+    <li>Reduced customer-raised production tickets, including server crashes, by <b>40%, from about 330 to 200 a month</b> since taking over as lead: introduced <b>root-cause analysis</b> for major incidents and <b>code review rules</b>, and drove fixes for recurring bugs, input validation, <b>retries for failing government stamp services</b>, <b>Redis locks</b> to stop duplicate processing, automated <b>“healer” jobs</b> that recover stuck cases and custom email alerts.</li>
+    <li>Raised average sprint delivery by <b>25%</b>, from <b>13–15 to 16–19 tasks</b> with no increase in team size, by owning sprint planning, effort estimation, prioritisation and release planning.</li>
+    <li>Own technical design, architecture and code reviews, including <b>Redis job queues</b> for bulk stamping and callbacks and <b>API security</b> for bank and NBFC clients (token authentication, IP whitelisting, rate limiting, encryption); technical point of contact for product and business stakeholders; mentor engineers and set coding standards.</li>
+  </ul>
+</div>
+
+<div class="job">
+  <div class="line"><span class="co">Enclever (SignDesk spin-off)</span><span class="r">Bengaluru, India</span></div>
+  <div class="line"><span class="title">Development Team Lead</span><span class="r">Jan 2023 – Apr 2024</span></div>
+  <ul>
+    <li>Led a <b>4-person development team</b> (including me) on a SignDesk project spun out as Enclever, delivering the lead generation work for US products <b>HomeWarrantyReviews.com</b> and <b>Consumera</b> before returning to SignDesk.</li>
+    <li>Built the lead management back end and a complete <b>lead distribution dashboard</b> for Consumera on the <b>MEAN stack</b> (MongoDB, Express.js, Angular, Node.js), routing leads to buyers.</li>
+    <li>Built lead collection forms and the lead delivery system for HomeWarrantyReviews.com (<b>PHP, WordPress, Angular, MySQL</b>), and drove <b>CRO and SEO</b> work to grow traffic and lead volume.</li>
+    <li>Ran sprint planning, prioritisation, delivery tracking and code reviews, and turned stakeholder requirements into technical deliverables.</li>
+  </ul>
+</div>
+
+<div class="job">
+  <div class="line"><span class="co">SignDesk (now Melento)</span><span class="r">Bengaluru, India</span></div>
+  <div class="line"><span class="title">Software Engineer</span><span class="r">Oct 2018 – Jan 2023</span></div>
+  <ul>
+    <li>Built the <b>bulk stamping APIs and their supporting APIs used by banks and NBFCs</b> to stamp documents in volume, in <b>Node.js and PHP</b>.</li>
+    <li>Planned and built features for internal teams and clients, including <b>inventory management</b>, <b>finance</b> and other dashboards for tracking documents, their status and reporting.</li>
+    <li>Built the B2C <b>digital stamping</b> flow and order-tracking dashboard for <b>LegalDesk</b>, India’s DIY legal document platform (PHP, WordPress, MySQL).</li>
+    <li>Integrated <b>AWS SES</b> for transactional email across SignDesk products and <b>AWS S3</b> for file storage on LegalDesk.</li>
+  </ul>
+</div>
+
+<h2>Products</h2>
+<div class="products">
+  <div class="line"><span><b>Melento Digital Stamping</b> — enterprise e-stamping and stamp duty payment, India</span><a class="r" href="https://melento.ai/">melento.ai</a></div>
+  <div class="line"><span><b>LegalDesk</b> — DIY legal documents, e-stamp paper and eSign for consumers, India</span><a class="r" href="https://legaldesk.com/">legaldesk.com</a></div>
+  <div class="line"><span><b>HomeWarrantyReviews.com</b> — home warranty reviews and quote requests, US</span><a class="r" href="https://www.homewarrantyreviews.com/">homewarrantyreviews.com</a></div>
+  <div class="line"><span><b>Consumera</b> — consumer reviews with lead distribution to buyers, US</span><a class="r" href="https://consumera.com/">consumera.com</a></div>
+</div>
+
+<h2>Education</h2>
+<div class="edu">
+  <div class="line"><span><b>MCA</b> — Jain University, Bengaluru</span><span class="r">2023</span></div>
+  <div class="line"><span><b>BCA</b> — Don Bosco Institute of Bioscience &amp; Management Studies, Bengaluru</span><span class="r">2018</span></div>
+</div>
+
+<h2>Languages</h2>
+<p>English, Kannada, Hindi</p>
+
+</body>
+</html>

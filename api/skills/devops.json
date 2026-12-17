@@ -1,7 +1,9 @@
 {
   "group": "DevOps",
-  "count": 4,
+  "count": 6,
   "skills": [
+    "AWS S3",
+    "AWS SES",
     "Git",
     "GitHub Actions",
     "CI/CD",

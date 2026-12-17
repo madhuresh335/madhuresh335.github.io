@@ -10,8 +10,10 @@
       }
     ],
     "how": [
-      "MongoDB operations",
-      "Data models & indexing",
+      "Query rewrites",
+      "Index redesign",
+      "Redis caching",
+      "Fewer DB calls",
       "Cluster right-sizing"
     ]
   },
@@ -20,32 +22,34 @@
     "change": "30%",
     "measured": [
       {
-        "metric": "API response time",
+        "metric": "Average stamping API response time",
         "before": "~1.4–2.1 s",
         "after": "1–1.5 s"
       }
     ],
     "how": [
-      "API optimisation",
-      "Caching",
-      "Database tuning",
-      "Refactoring"
+      "Async processing",
+      "Streams for files & S3",
+      "Redis caching",
+      "Request flow redesign"
     ]
   },
   {
-    "result": "Fewer incidents",
+    "result": "Fewer production tickets",
     "change": "40%",
     "measured": [
       {
-        "metric": "Production incident tickets",
+        "metric": "Customer-raised production tickets a month",
         "before": "~330",
         "after": "200"
       }
     ],
     "how": [
-      "Proactive monitoring",
       "Root-cause analysis",
-      "Preventive fixes"
+      "Code review rules",
+      "Retries & validation",
+      "Self-healing jobs",
+      "Email alerts"
     ]
   },
   {
@@ -59,10 +63,10 @@
       }
     ],
     "how": [
-      "Structured estimation",
       "Sprint planning",
+      "Effort estimation",
       "Prioritisation",
-      "Delivery tracking"
+      "Release planning"
     ]
   }
 ]

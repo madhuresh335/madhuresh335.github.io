@@ -1,5 +1,5 @@
 {
-  "count": 21,
+  "count": 22,
   "groups": {
     "Languages": [
       "JavaScript",
@@ -19,10 +19,11 @@
     "Data": [
       "MongoDB",
       "MySQL",
-      "PostgreSQL",
       "Redis"
     ],
     "DevOps": [
+      "AWS S3",
+      "AWS SES",
       "Git",
       "GitHub Actions",
       "CI/CD",

@@ -7,7 +7,7 @@
     "what": "One of Melento’s products: an enterprise platform that lets businesses pay stamp duty and stamp their agreements digitally, without physical stamp paper.",
     "my_work": [
       "Lead the 8+ engineer team building it: architecture, delivery, code reviews and production support.",
-      "Cut MongoDB query time by 50% (cluster M300 → M80), brought API responses to 1–1.5 s and production tickets down to 200."
+      "With the team: MongoDB query time down 50% (cluster M300 → M80), stamping API responses down to 1–1.5 s and production tickets down to 200 a month."
     ]
   },
   {
