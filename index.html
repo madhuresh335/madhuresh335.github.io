@@ -301,6 +301,12 @@ dialog#pal::backdrop{background:rgba(6,14,18,.55);backdrop-filter:blur(4px)}
 @media (max-width:920px){
   .hero{grid-template-columns:1fr;gap:36px;padding-top:40px}
   .stats{grid-template-columns:repeat(2,1fr)}
+  /* phones and tablets: intro, then the numbers, then the terminal */
+  .intro{display:flex;flex-direction:column}
+  .intro>.hero{display:contents}
+  .intro>.hero>div:first-child{order:1;padding-top:40px}
+  .intro>.stats{order:2;padding:28px 0 32px}
+  .intro>.hero>.term{order:3;margin-bottom:56px}
   .impact,.pg,.two,.projects{grid-template-columns:1fr}
   nav.main,.desk-only{display:none}
   .mobile-only{display:inline-flex}
@@ -314,7 +320,7 @@ dialog#pal::backdrop{background:rgba(6,14,18,.55);backdrop-filter:blur(4px)}
   .cta{padding:40px 24px}
   .term{font-size:12.5px}
   .term-b{min-height:320px}
-  #hero-out{min-height:0;height:320px}
+  #hero-out{min-height:0;height:260px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -351,12 +357,13 @@ dialog#pal::backdrop{background:rgba(6,14,18,.55);backdrop-filter:blur(4px)}
 </header>
 
 <main id="main" class="wrap">
+  <div class="intro">
   <div class="hero">
     <div>
       <div class="avail"><span class="dot" aria-hidden="true"></span>Open to Team Lead &amp; Senior Back-end Developer roles</div>
       <h1 id="name">Madhuresh&nbsp;U</h1>
       <p class="role">I build <span class="rot" id="rot">reliable back-end systems</span></p>
-      <p class="lead">Development Team Lead at <b>Melento</b>, leading <b>8+ engineers</b> on a FinTech digital stamping platform, and <b><span class="lead-yrs">3</span>+ years leading teams</b>. <b><span class="yrs">8</span>&nbsp;years</b> in back-end engineering: I make services faster, cheaper to run, and teams more predictable. Based in <b>Bengaluru</b>, open to remote, and <b>can join within 15 days</b>.</p>
+      <p class="lead">Development Team Lead at <b>Melento</b>, leading <b>8+ engineers</b> on a FinTech digital stamping platform used by <b>900+ client organisations</b>, and <b><span class="lead-yrs">3</span>+ years leading teams</b>. <b><span class="yrs">8</span>&nbsp;years</b> in back-end engineering: I make services faster, cheaper to run, and teams more predictable. Based in <b>Bengaluru</b>, open to remote, and <b>can join within 15 days</b>.</p>
       <div class="btns">
         <a class="btn primary" href="mailto:madhuresh335@gmail.com?subject=Opportunity%20for%20Madhuresh"><span data-i="mail"></span>Email me</a>
         <a class="btn" href="https://www.linkedin.com/in/madhuresh-u/" target="_blank" rel="noopener"><span data-i="linkedin"></span>LinkedIn</a>
@@ -371,10 +378,11 @@ dialog#pal::backdrop{background:rgba(6,14,18,.55);backdrop-filter:blur(4px)}
   </div>
 
   <div class="stats" aria-label="Highlights">
-    <div class="stat reveal"><b><span class="count yrs" data-to="8">8</span>+</b><span>years building back-end systems</span></div>
+    <div class="stat reveal"><b><span class="count" data-to="900">900</span>+</b><span>client organisations on the platform, incl. banks &amp; NBFCs</span></div>
     <div class="stat reveal"><b><span class="count" data-to="8">8</span>+</b><span>engineers led on a FinTech platform</span></div>
     <div class="stat reveal"><b><span class="count" data-to="50">50</span>%</b><span>faster MongoDB queries (M300 → M80)</span></div>
     <div class="stat reveal"><b><span class="count" data-to="40">40</span>%</b><span>fewer customer-raised production tickets</span></div>
+  </div>
   </div>
 
   <section id="impact">
@@ -390,8 +398,8 @@ dialog#pal::backdrop{background:rgba(6,14,18,.55);backdrop-filter:blur(4px)}
   <section id="experience">
     <div class="eyebrow reveal"><span data-i="briefcase"></span>Experience</div>
     <h2 class="reveal"><span class="yrs">8</span> years, one company, software engineer to team lead</h2>
-    <p class="sub reveal">All at SignDesk, now Melento, since 2018, including a spin-off project at Enclever. Select a role to expand it.</p>
-    <div class="tl-actions reveal"><button class="link-btn" type="button" id="expand-all">Expand all</button></div>
+    <p class="sub reveal">All at SignDesk, now Melento, since 2018, including a spin-off project at Enclever. Select a role to collapse it.</p>
+    <div class="tl-actions reveal"><button class="link-btn" type="button" id="expand-all">Collapse all</button></div>
     <div class="tl" id="jobs"><div class="tl-fill" id="tl-fill"></div><!--pre:jobs--><div class="job reveal current open"><div class="card spot">
     <button class="hd" type="button" aria-expanded="true" aria-controls="jb0">
       <div class="t">Subject Matter Expert → Development Team Lead <em>@ Melento (formerly SignDesk)</em></div>
@@ -431,6 +439,19 @@ dialog#pal::backdrop{background:rgba(6,14,18,.55);backdrop-filter:blur(4px)}
     <div class="skills reveal" id="skills-list"><!--pre:skills--><span class="skill" data-g="Languages"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></svg>JavaScript</span><span class="skill" data-g="Languages"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></svg>TypeScript</span><span class="skill" data-g="Languages"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></svg>PHP</span><span class="skill" data-g="Back-end"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></svg>Node.js</span><span class="skill" data-g="Back-end"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></svg>Express.js</span><span class="skill" data-g="Back-end"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></svg>REST APIs</span><span class="skill" data-g="Back-end"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></svg>Microservices</span><span class="skill" data-g="Back-end"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></svg>Jest</span><span class="skill" data-g="Front-end & CMS"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>Angular</span><span class="skill" data-g="Front-end & CMS"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>WordPress</span><span class="skill" data-g="Data"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>MongoDB</span><span class="skill" data-g="Data"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>MySQL</span><span class="skill" data-g="Data"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>Redis</span><span class="skill" data-g="DevOps"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="9" r="2"/><path d="M6 7v10M18 11c0 4-6 3-12 6"/></svg>AWS S3</span><span class="skill" data-g="DevOps"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="9" r="2"/><path d="M6 7v10M18 11c0 4-6 3-12 6"/></svg>AWS SES</span><span class="skill" data-g="DevOps"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="9" r="2"/><path d="M6 7v10M18 11c0 4-6 3-12 6"/></svg>Git</span><span class="skill" data-g="DevOps"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="9" r="2"/><path d="M6 7v10M18 11c0 4-6 3-12 6"/></svg>GitHub Actions</span><span class="skill" data-g="DevOps"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="9" r="2"/><path d="M6 7v10M18 11c0 4-6 3-12 6"/></svg>CI/CD</span><span class="skill" data-g="DevOps"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="9" r="2"/><path d="M6 7v10M18 11c0 4-6 3-12 6"/></svg>Linux</span><span class="skill" data-g="Leadership"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M16 5.5a3 3 0 0 1 0 5.5M18 14c2 .8 3 2.8 3 6"/></svg>Agile / Scrum</span><span class="skill" data-g="Leadership"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M16 5.5a3 3 0 0 1 0 5.5M18 14c2 .8 3 2.8 3 6"/></svg>Mentoring</span><span class="skill" data-g="Leadership"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M16 5.5a3 3 0 0 1 0 5.5M18 14c2 .8 3 2.8 3 6"/></svg>Sprint planning</span><span class="skill" data-g="Leadership"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M16 5.5a3 3 0 0 1 0 5.5M18 14c2 .8 3 2.8 3 6"/></svg>Stakeholder management</span><!--/pre:skills--></div>
   </section>
 
+  <section style="border-top:none;padding-top:0">
+    <div>
+      <div class="panel spot reveal">
+        <h3><span data-i="cap"></span>Education</h3>
+        <div class="edu">
+          <div><b>MCA</b><span>Jain University, Bengaluru</span><em>2023</em></div>
+          <div><b>BCA</b><span>Don Bosco Institute of Bioscience &amp; Management Studies, Bengaluru</span><em>2018</em></div>
+        </div>
+        <p style="margin:16px 0 0;color:var(--muted);font-size:15px"><span data-i="globe"></span> English · Kannada · Hindi</p>
+      </div>
+    </div>
+  </section>
+
   <section id="playground">
     <div class="eyebrow reveal"><span data-i="terminal"></span>API playground</div>
     <h2 class="reveal">Query my profile like an API</h2>
@@ -449,19 +470,6 @@ dialog#pal::backdrop{background:rgba(6,14,18,.55);backdrop-filter:blur(4px)}
         <div class="btns pg-cta" id="pg-cta">
           <a class="btn primary" href="mailto:madhuresh335@gmail.com?subject=Let's%20talk"><span data-i="mail"></span>Send that email</a>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div>
-      <div class="panel spot reveal">
-        <h3><span data-i="cap"></span>Education</h3>
-        <div class="edu">
-          <div><b>MCA</b><span>Jain University, Bengaluru</span><em>2023</em></div>
-          <div><b>BCA</b><span>Don Bosco Institute of Bioscience &amp; Management Studies, Bengaluru</span><em>2018</em></div>
-        </div>
-        <p style="margin:16px 0 0;color:var(--muted);font-size:15px"><span data-i="globe"></span> English · Kannada · Hindi</p>
       </div>
     </div>
   </section>
@@ -627,7 +635,7 @@ const T={
   metric:(m,pre)=>{const w=v=>pre?` style="width:${v}%"`:"";
     const rows=m.rows.map(r=>`<div class="vsrow"><div class="vk">${r.k}</div><div class="vs"><div class="side before"><small>Before</small><strong>${r.b}</strong><div class="track"><div class="fill" data-w="${r.bv}"${w(r.bv)}></div></div></div><div class="vsb" aria-hidden="true">vs</div><div class="side after"><span class="delta">${r.d}</span><small>After</small><strong>${r.a}</strong><div class="track"><div class="fill" data-w="${r.av}"${w(r.av)}></div></div></div></div></div>`).join("");
     return `<div class="swap"><h3>${m.h}</h3><p>${m.p}</p><div class="how">${m.how.map(h=>`<span>${h}</span>`).join("")}</div>${rows}</div>`},
-  job:(j,i,pre)=>{const cur=!j.to,open=cur||pre,dur=fmtDur(months(new Date(j.from[0],j.from[1]),cur?now:new Date(j.to[0],j.to[1])));
+  job:(j,i,pre)=>{const cur=!j.to,open=true,dur=fmtDur(months(new Date(j.from[0],j.from[1]),cur?now:new Date(j.to[0],j.to[1])));
     const growth=j.growth?`<div class="growth">${j.growth.map((g,k)=>`${k?`<span class="arr">${ic("arrow")}</span>`:""}<div class="g${k===j.growth.length-1?" on":""}"><b>${g[0]}</b>${g[1]}</div>`).join("")}</div>`:"";
     return `<div class="job reveal${cur?" current":""}${open?" open":""}"><div class="card spot">
     <button class="hd" type="button" aria-expanded="${open}" aria-controls="jb${i}">
