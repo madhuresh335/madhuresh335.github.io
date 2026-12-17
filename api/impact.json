@@ -1,0 +1,49 @@
+[
+  {
+    "result": "Faster MongoDB queries",
+    "change": "50%",
+    "how": [
+      "MongoDB operations",
+      "Data models & indexing",
+      "Cluster right-sizing"
+    ]
+  },
+  {
+    "result": "Faster APIs",
+    "change": "30%",
+    "how": [
+      "API optimisation",
+      "Caching",
+      "Code refactoring"
+    ]
+  },
+  {
+    "result": "Better performance",
+    "change": "30%",
+    "how": [
+      "API optimisation",
+      "Database tuning",
+      "Caching",
+      "Refactoring"
+    ]
+  },
+  {
+    "result": "Fewer incidents",
+    "change": "40%",
+    "how": [
+      "Proactive monitoring",
+      "Root-cause analysis",
+      "Preventive fixes"
+    ]
+  },
+  {
+    "result": "Predictable sprints",
+    "change": "25%",
+    "how": [
+      "Structured estimation",
+      "Sprint planning",
+      "Prioritisation",
+      "Delivery tracking"
+    ]
+  }
+]

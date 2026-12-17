@@ -1,0 +1,17 @@
+{
+  "name": "Madhuresh U",
+  "role": "Development Team Lead",
+  "company": "Melento",
+  "experience_since": "2018-10",
+  "team_size": "8+",
+  "domain": "FinTech · Digital Stamping",
+  "stack": [
+    "Node.js",
+    "Express.js",
+    "MongoDB",
+    "Redis",
+    "TypeScript"
+  ],
+  "location": "Bengaluru / Remote",
+  "open_to_work": true
+}

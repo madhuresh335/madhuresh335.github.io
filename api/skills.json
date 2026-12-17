@@ -1,0 +1,39 @@
+{
+  "count": 22,
+  "groups": {
+    "Languages": [
+      "JavaScript",
+      "TypeScript",
+      "PHP"
+    ],
+    "Back-end": [
+      "Node.js",
+      "Express.js",
+      "REST APIs",
+      "Microservices"
+    ],
+    "Data": [
+      "MongoDB",
+      "MySQL",
+      "PostgreSQL",
+      "Redis"
+    ],
+    "DevOps": [
+      "Git",
+      "GitHub Actions",
+      "CI/CD",
+      "Linux"
+    ],
+    "Leadership": [
+      "Agile / Scrum",
+      "Mentoring",
+      "Sprint planning",
+      "Stakeholder management"
+    ],
+    "AI tools": [
+      "ChatGPT",
+      "Claude",
+      "GitHub Copilot"
+    ]
+  }
+}

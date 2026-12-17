@@ -1,0 +1,10 @@
+{
+  "group": "Data",
+  "count": 4,
+  "skills": [
+    "MongoDB",
+    "MySQL",
+    "PostgreSQL",
+    "Redis"
+  ]
+}

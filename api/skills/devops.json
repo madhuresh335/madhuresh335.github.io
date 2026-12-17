@@ -1,0 +1,10 @@
+{
+  "group": "DevOps",
+  "count": 4,
+  "skills": [
+    "Git",
+    "GitHub Actions",
+    "CI/CD",
+    "Linux"
+  ]
+}

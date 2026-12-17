@@ -391,7 +391,7 @@ dialog#pal::backdrop{background:rgba(6,14,18,.55);backdrop-filter:blur(4px)}
   <section id="playground">
     <div class="eyebrow reveal"><span data-i="terminal"></span>API playground</div>
     <h2 class="reveal">Query my profile like an API</h2>
-    <p class="sub reveal">I'm a back-end engineer, so here is my profile as a small API. Pick an endpoint and send the request. It all runs in your browser.</p>
+    <p class="sub reveal">I'm a back-end engineer, so here is my profile as a small, real JSON API served from this site. Pick an endpoint and send the request, or open the URL in a new tab.</p>
     <div class="pg reveal">
       <div class="eps" id="eps" role="group" aria-label="Endpoints"></div>
       <div>
@@ -594,28 +594,41 @@ function hl(obj){
 const lines=html=>html.split("\n").map((l,i)=>`<span class="ln" style="--d:${i}">${l||" "}</span>`).join("");
 
 /* ---------- API data ---------- */
+/* The same objects are published as static files under /api (see api/), so these are the offline fallback. */
+const SITE="https://madhuresh335.github.io";
+const slug=g=>g.toLowerCase().replace(/[^a-z0-9]+/g,"-");
+const ym=a=>a?`${a[0]}-${String(a[1]+1).padStart(2,"0")}`:"present";
 const api={
-  me:()=>({name:"Madhuresh U",role:"Development Team Lead",company:"Melento",experience_years:yrs,team_size:"8+",
+  me:()=>({name:"Madhuresh U",role:"Development Team Lead",company:"Melento",experience_since:"2018-10",team_size:"8+",
     domain:"FinTech · Digital Stamping",stack:["Node.js","Express.js","MongoDB","Redis","TypeScript"],
     location:"Bengaluru / Remote",open_to_work:true}),
-  experience:()=>jobs.map(j=>({title:j.t,company:j.c,from:fmtM(j.from),to:fmtM(j.to),duration:fmtDur(months(new Date(j.from[0],j.from[1]),j.to?new Date(j.to[0],j.to[1]):now))})),
+  experience:()=>jobs.map(j=>({title:j.t,company:j.c,location:j.loc,from:ym(j.from),to:ym(j.to)})),
   impact:()=>metrics.map(m=>({result:m.l,change:m.n,how:m.how})),
-  skills:g=>{const list=skills.filter(s=>g==="all"||s[0].toLowerCase()===g);return {group:g,count:list.length,skills:list.map(s=>s[1])}},
-  interviews:()=>({status:"created",message:"Thanks for reaching out. Let's talk.",email:EMAIL,linkedin:LINKEDIN,resume:"/madhuresh_u_resume.pdf"})
+  skills:g=>{if(g==="all"){const out={};skills.forEach(s=>(out[s[0]]=out[s[0]]||[]).push(s[1]));return {count:skills.length,groups:out}}
+    const list=skills.filter(s=>slug(s[0])===g);return {group:list[0][0],count:list.length,skills:list.map(s=>s[1])}},
+  contact:()=>({message:"Thanks for stopping by. Let's talk.",email:EMAIL,linkedin:LINKEDIN,resume:SITE+"/madhuresh_u_resume.pdf",website:SITE})
 };
+/* real request to the static JSON file, falling back to the built-in copy (e.g. when opened from disk) */
+async function call(path,fallback){
+  const t0=performance.now();
+  try{const r=await fetch(path.replace(/^\//,""),{cache:"no-cache"});if(!r.ok)throw 0;
+    return {body:await r.json(),code:`${r.status} ${r.statusText||"OK"}`,ms:Math.round(performance.now()-t0),live:true}}
+  catch(e){return {body:fallback(),code:"200 OK",ms:Math.round(performance.now()-t0),live:false}}
+}
+const host=/^https?:$/.test(location.protocol)?location.host:"madhuresh335.github.io";
 
 /* ---------- hero terminal ---------- */
 let heroRun=0;
 async function runHero(){
-  const id=++heroRun,out=$("hero-out"),cmd="curl -s localhost:3000/api/me | jq";
+  const id=++heroRun,out=$("hero-out"),cmd=`curl -s ${host}/api/me.json`,req=call("/api/me.json",api.me);
   const sleep=ms=>new Promise(r=>setTimeout(r,ms));
   out.innerHTML=`<span class="pr">➜</span> <span class="p">~</span> <span class="cm" id="hc"></span><span class="cur"></span>`;
   const hc=out.querySelector("#hc");
   if(!reduce){await sleep(700);for(const ch of cmd){if(id!==heroRun)return;hc.textContent+=ch;await sleep(28+Math.random()*40)}await sleep(350)}else hc.textContent=cmd;
   if(id!==heroRun)return;
   out.querySelector(".cur").remove();
-  const ms=18+Math.floor(Math.random()*20);
-  out.insertAdjacentHTML("beforeend",lines(hl(api.me()))+`<span class="ln status" style="--d:14"><em>200 OK</em> application/json · ${ms}ms</span><span class="ln" style="--d:15"><span class="pr">➜</span> <span class="p">~</span> <span class="cur"></span></span>`);
+  const res=await req;if(id!==heroRun)return;const nl=JSON.stringify(res.body,null,2).split("\n").length;
+  out.insertAdjacentHTML("beforeend",lines(hl(res.body))+`<span class="ln status" style="--d:${nl}"><em>${res.code}</em> application/json${res.live?` · ${res.ms}ms`:" · offline copy"}</span><span class="ln" style="--d:${nl+1}"><span class="pr">➜</span> <span class="p">~</span> <span class="cur"></span></span>`);
 }
 $("replay").onclick=runHero;
 runHero();
@@ -679,30 +692,31 @@ $("soft").innerHTML=softSkills.map(c=>`<span>${c}</span>`).join("");
 
 /* ---------- API playground ---------- */
 const eps=[
-  {m:"GET",p:"/api/me",d:"Who I am, in one object",f:()=>api.me()},
-  {m:"GET",p:"/api/experience",d:"Roles and how long",f:()=>api.experience()},
-  {m:"GET",p:"/api/impact",d:"Measured results",f:()=>api.impact()},
-  {m:"GET",p:"/api/skills",d:"Filter with ?group=",q:true,f:g=>api.skills(g)},
-  {m:"POST",p:"/api/interviews",d:"Start a conversation",f:()=>api.interviews(),code:"201 Created"}
+  {m:"GET",p:"/api/me.json",d:"Who I am, in one object",f:()=>api.me()},
+  {m:"GET",p:"/api/experience.json",d:"Roles and dates",f:()=>api.experience()},
+  {m:"GET",p:"/api/impact.json",d:"Measured results",f:()=>api.impact()},
+  {m:"GET",p:"/api/skills.json",d:"All skills, or pick a group",q:true,f:g=>api.skills(g)},
+  {m:"GET",p:"/api/contact.json",d:"How to reach me",f:()=>api.contact(),cta:true}
 ];
 let ep=0;
-$("grp").innerHTML=["all",...groups.slice(1).map(g=>g.toLowerCase())].map(g=>`<option value="${g}">${g}</option>`).join("");
+$("grp").innerHTML=["all",...groups.slice(1).map(slug)].map(g=>`<option value="${g}">${g}</option>`).join("");
 $("eps").innerHTML=eps.map((e,i)=>`<button type="button" class="ep" data-n="${i}" aria-pressed="${i===0}"><span class="m ${e.m.toLowerCase()}">${e.m}</span><span>${e.p}<small>${e.d}</small></span></button>`).join("");
-const drawUrl=()=>{const e=eps[ep],q=e.q?`?group=${encodeURIComponent($("grp").value)}`:"";
-  $("url").innerHTML=`<span class="m ${e.m.toLowerCase()}">${e.m}</span><span>${e.p}${q}</span>`;$("grp").hidden=!e.q};
+const epPath=()=>{const e=eps[ep],g=$("grp").value;return e.q&&g!=="all"?`/api/skills/${g}.json`:e.p};
+const drawUrl=()=>{const e=eps[ep],p=epPath();
+  $("url").innerHTML=`<span class="m ${e.m.toLowerCase()}">${e.m}</span><a href="${p.slice(1)}" target="_blank" rel="noopener" style="color:inherit" title="Open the raw JSON in a new tab">${host}${p}</a>`;$("grp").hidden=!e.q};
 $("eps").querySelectorAll(".ep").forEach(b=>b.onclick=()=>{ep=+b.dataset.n;$("eps").querySelectorAll(".ep").forEach(x=>x.setAttribute("aria-pressed",x===b));drawUrl();send()});
 $("grp").onchange=()=>{drawUrl();send()};
 let reqId=0;
 function send(){
   const id=++reqId,e=eps[ep],out=$("pg-out");
   $("pg-cta").classList.remove("show");
-  out.innerHTML=`<span class="spin"></span><span class="p">${e.m} ${esc(e.p)} …</span>`;
-  const ms=reduce?0:180+Math.random()*260;
-  setTimeout(()=>{if(id!==reqId)return;
-    const body=e.f($("grp").value),code=e.code||"200 OK",lat=Math.round(12+Math.random()*30),n=JSON.stringify(body,null,2).split("\n").length;
-    out.innerHTML=`<span class="status"><em class="${code.startsWith("201")?"c201":""}">${code}</em> application/json · ${lat}ms</span>`+lines(hl(body));
-    if(e.m==="POST")setTimeout(()=>$("pg-cta").classList.add("show"),reduce?0:n*35);
-  },ms);
+  const path=epPath(),g=$("grp").value;
+  out.innerHTML=`<span class="spin"></span><span class="p">${e.m} ${esc(path)} …</span>`;
+  call(path,()=>e.f(g)).then(res=>{if(id!==reqId)return;
+    const n=JSON.stringify(res.body,null,2).split("\n").length;
+    out.innerHTML=`<span class="status"><em>${esc(res.code)}</em> application/json${res.live?` · ${res.ms}ms`:" · offline copy"}</span>`+lines(hl(res.body));
+    if(e.cta)setTimeout(()=>$("pg-cta").classList.add("show"),reduce?0:n*35);
+  });
 }
 $("send").onclick=send;
 drawUrl();

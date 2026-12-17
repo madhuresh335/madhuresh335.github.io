@@ -1,0 +1,17 @@
+{
+  "name": "Madhuresh U profile API",
+  "docs": "https://madhuresh335.github.io/#playground",
+  "endpoints": [
+    "/api/me.json",
+    "/api/experience.json",
+    "/api/impact.json",
+    "/api/skills.json",
+    "/api/contact.json",
+    "/api/skills/languages.json",
+    "/api/skills/back-end.json",
+    "/api/skills/data.json",
+    "/api/skills/devops.json",
+    "/api/skills/leadership.json",
+    "/api/skills/ai-tools.json"
+  ]
+}
