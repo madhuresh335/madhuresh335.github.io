@@ -18,13 +18,13 @@
     ]
   },
   {
-    "result": "Faster APIs",
+    "result": "Faster stamping APIs",
     "change": "30%",
     "measured": [
       {
         "metric": "Average stamping API response time",
-        "before": "~1.4–2.1 s",
-        "after": "1–1.5 s"
+        "before": "~1.4–⁠2.1 s",
+        "after": "1–⁠1.5 s"
       }
     ],
     "how": [
@@ -58,8 +58,8 @@
     "measured": [
       {
         "metric": "Tasks delivered per sprint (average)",
-        "before": "13–15",
-        "after": "16–19"
+        "before": "13–⁠15",
+        "after": "16–⁠19"
       }
     ],
     "how": [
