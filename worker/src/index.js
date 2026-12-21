@@ -3,6 +3,8 @@
 //   GET /api/skills?group=data  -> <ORIGIN>/api/skills/data.json
 //   GET / or /api               -> <ORIGIN>/api/index.json
 // Responses are real application/json with CORS, so Postman, curl and browsers all work.
+// Each IP address may make RATE_LIMIT requests per RATE_PERIOD seconds (see [[ratelimits]] in wrangler.toml);
+// past that it gets 429 with Retry-After. Cloudflare counts per location, so the limit is approximate.
 
 const DEFAULT_ORIGIN = "https://madhuresh335.github.io";
 const CORS = {
@@ -10,6 +12,9 @@ const CORS = {
   "access-control-allow-methods": "GET, HEAD, OPTIONS",
   "access-control-allow-headers": "*",
 };
+
+export const RATE_LIMIT = 60;
+export const RATE_PERIOD = 60; // seconds; Cloudflare allows 10 or 60
 
 const json = (status, body, extra = {}) =>
   new Response(JSON.stringify(body, null, 2) + "\n", {
@@ -38,6 +43,24 @@ export default {
     if (method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
     if (method !== "GET" && method !== "HEAD")
       return json(405, { error: "method_not_allowed", message: "This API is read-only. Use GET." }, { allow: "GET, HEAD, OPTIONS" });
+
+    // Rate limit per caller. Without the binding (local tests) or if the limiter errors, let the request through.
+    if (env.LIMITER) {
+      const ip = request.headers.get("cf-connecting-ip") || "unknown";
+      let allowed = true;
+      try {
+        ({ success: allowed } = await env.LIMITER.limit({ key: ip }));
+      } catch {}
+      if (!allowed)
+        return json(
+          429,
+          {
+            error: "too_many_requests",
+            message: `Limit is ${RATE_LIMIT} requests per ${RATE_PERIOD} seconds per IP address. Try again in a minute.`,
+          },
+          { "retry-after": String(RATE_PERIOD), "cache-control": "no-store" }
+        );
+    }
 
     const url = new URL(request.url);
     const file = resolve(url);
