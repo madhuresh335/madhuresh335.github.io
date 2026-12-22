@@ -1,5 +1,5 @@
 {
-  "count": 23,
+  "count": 26,
   "groups": {
     "Languages": [
       "JavaScript",
@@ -35,6 +35,11 @@
       "Mentoring",
       "Sprint planning",
       "Stakeholder management"
+    ],
+    "AI tools": [
+      "Claude",
+      "GitHub Copilot",
+      "ChatGPT"
     ]
   }
 }
